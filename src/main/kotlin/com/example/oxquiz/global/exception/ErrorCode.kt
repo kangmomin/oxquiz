@@ -11,6 +11,7 @@ enum class ErrorCode(
     WRONG_BODY_ERROR("필수 데이터를 읽을 수 없습니다.", HttpStatus.BAD_REQUEST),
     NOT_FOUND("주소를 찾을 수 없습니다.", HttpStatus.NOT_FOUND),
     QUIZ_ALREADY_EXIST_ERROR("이미 등록된 문제입니다.", HttpStatus.CONFLICT),
+    QUIZ_NOT_FOUND_ERROR("문제를 찾을 수 없습니다.", HttpStatus.NOT_FOUND),
 
 
 }

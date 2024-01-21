@@ -1,9 +1,9 @@
 package com.example.oxquiz.service
 
-import com.example.oxquiz.entity.Answer
 import com.example.oxquiz.entity.Quiz
 import com.example.oxquiz.entity.constant.GradeEnums
 import com.example.oxquiz.exception.QuizAlreadyExistException
+import com.example.oxquiz.exception.QuizNotFoundException
 import com.example.oxquiz.repository.QuizRepository
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
@@ -28,4 +28,10 @@ class QuizService(
      */
     private fun isQuizExist(answer: String, content: String) =
         quizRepository.existsByAnswerOrContent(answer, content)
+
+    fun quizDelete(quizId: Long) =
+        quizRepository.existsById(quizId).let {
+            if (!it) throw QuizNotFoundException()
+            quizRepository.deleteById(quizId)
+        }
 }
