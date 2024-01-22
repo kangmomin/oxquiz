@@ -9,9 +9,11 @@ enum class ErrorCode(
     INTERNAL_SERVER_ERROR("서버 에러가 발생하였습니다.", HttpStatus.INTERNAL_SERVER_ERROR),
     WRONG_TYPE_ERROR("인자의 타입이 틀렸습니다.", HttpStatus.BAD_REQUEST),
     WRONG_BODY_ERROR("필수 데이터를 읽을 수 없습니다.", HttpStatus.BAD_REQUEST),
-    NOT_FOUND("주소를 찾을 수 없습니다.", HttpStatus.NOT_FOUND),
+    NOT_FOUND("주소를 찾을 수 없습니다.", HttpStatus.OK),
     QUIZ_ALREADY_EXIST_ERROR("이미 등록된 문제입니다.", HttpStatus.CONFLICT),
-    QUIZ_NOT_FOUND_ERROR("문제를 찾을 수 없습니다.", HttpStatus.NOT_FOUND),
+    QUIZ_NOT_FOUND_ERROR("문제를 찾을 수 없습니다.", HttpStatus.OK),
+    QR_CODE_NOT_FOUND_ERROR("코드를 찾을 수 없습니다.", HttpStatus.OK),
+    ANSWER_ALREADY_EXIST_ERROR("이미 등록 완료된 답변의 링크입니다.", HttpStatus.CONFLICT),
 
 
 }

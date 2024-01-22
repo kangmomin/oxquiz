@@ -1,6 +1,6 @@
 package com.example.oxquiz.entity
 
-import com.example.oxquiz.entity.constant.GradeEnums
+import com.fasterxml.jackson.annotation.JsonIgnore
 import jakarta.persistence.*
 
 @Entity
@@ -16,7 +16,8 @@ data class Answer (
         updatable = false)
     var url: String?,
 
-    @ManyToOne()
-    @JoinColumn(name = "answer")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnore
+    @JoinColumn(name = "qrcodeId")
     var qrcodeId: QrCode?,
 )

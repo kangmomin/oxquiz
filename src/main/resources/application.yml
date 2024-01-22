@@ -21,3 +21,6 @@ spring:
 
 server:
   port: 8080
+  
+# 링크 뒤에 /를 마지막으로 넣어줘야함
+basic-url: "https://naver.com/"

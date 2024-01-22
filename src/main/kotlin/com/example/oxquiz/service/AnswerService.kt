@@ -1,0 +1,73 @@
+package com.example.oxquiz.service
+
+import com.example.oxquiz.entity.Answer
+import com.example.oxquiz.entity.QrCode
+import com.example.oxquiz.exception.AnswerAlreadyExist
+import com.example.oxquiz.exception.QrCodeNotFoundException
+import com.example.oxquiz.repository.AnswerRepository
+import com.example.oxquiz.repository.QrCodeRepository
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.client.j2se.MatrixToImageWriter
+import com.google.zxing.qrcode.QRCodeWriter
+import org.springframework.beans.factory.annotation.Value
+import org.springframework.stereotype.Service
+import java.io.ByteArrayOutputStream
+
+@Service
+class AnswerService(
+    @Value("\${basic-url}")
+    private val basicUrl: String,
+    private val qrCodeRepository: QrCodeRepository,
+    private val answerRepository: AnswerRepository,
+) {
+
+    fun addAnswer(url: String, code: String) =
+        qrCodeRepository.findByCode(code).let {
+            if (it == null) throw QrCodeNotFoundException()
+
+            val urlList = answerRepository.findAll().map { answer -> answer.url }
+            if (url in urlList) throw AnswerAlreadyExist()
+
+            answerRepository.save(
+                Answer(
+                    id = null,
+                    url = url,
+                    qrcodeId = it))
+        }
+
+    fun answerList(code: String) =
+        qrCodeRepository.findByCode(code).let {
+            if (it == null) throw QrCodeNotFoundException()
+
+            // list 형식으로 답변 리스트 출력
+            it.answer?.map { answer ->
+                answer.url
+            } ?: ArrayList()
+        }
+
+
+    fun generateQrCode(): ByteArray {
+        var uniqueKey: String
+        val codes = qrCodeRepository.findAll().map {
+            it.code
+        }
+
+        do {
+            uniqueKey = generateUniqueCode()
+        } while(uniqueKey in codes)
+
+        val qrCode = QRCodeWriter()
+        val encodedQrCode = qrCode.encode("${basicUrl}${uniqueKey}", BarcodeFormat.QR_CODE, 400, 400)
+
+        qrCodeRepository.save(QrCode(uniqueKey))
+        ByteArrayOutputStream().use { outputStream ->
+            MatrixToImageWriter.writeToStream(encodedQrCode, "PNG", outputStream)
+            return outputStream.toByteArray()
+        }
+    }
+
+    private fun generateUniqueCode() =
+        (1..10)
+            .map { "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".random() }
+            .joinToString("")
+}
