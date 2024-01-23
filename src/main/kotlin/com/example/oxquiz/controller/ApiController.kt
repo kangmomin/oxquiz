@@ -27,6 +27,10 @@ class ApiController(
             defaultValue = "1") level: Int
     ) = BasicResponse.ok(quizService.findQuiz(grade, level))
 
+    @GetMapping("/admin/quiz/list")
+    fun adminQuizList() =
+        BasicResponse.ok(quizService.findAllQuiz())
+
     @PostMapping("/admin/quiz/add")
     fun quizAdd(@RequestBody @Valid addQuizRequest: AddQuizRequest) =
         quizService.quizAdd(addQuizRequest.toEntity()).run {

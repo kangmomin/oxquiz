@@ -17,6 +17,8 @@ class QuizService(
     fun findQuiz(grade: GradeEnums, level: Int) =
         quizRepository.findAllByGradeAndLevel(grade, level)
 
+    fun findAllQuiz() = quizRepository.findAll()
+
     fun quizAdd(quiz: Quiz) =
         quiz.let {
             if (isQuizExist(it.answer, it.content)) throw QuizAlreadyExistException()
