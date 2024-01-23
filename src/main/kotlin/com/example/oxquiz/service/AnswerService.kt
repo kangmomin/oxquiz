@@ -3,6 +3,7 @@ package com.example.oxquiz.service
 import com.example.oxquiz.entity.Answer
 import com.example.oxquiz.entity.QrCode
 import com.example.oxquiz.exception.AnswerAlreadyExist
+import com.example.oxquiz.exception.AnswerNotFoundException
 import com.example.oxquiz.exception.QrCodeNotFoundException
 import com.example.oxquiz.repository.AnswerRepository
 import com.example.oxquiz.repository.QrCodeRepository
@@ -10,6 +11,7 @@ import com.google.zxing.BarcodeFormat
 import com.google.zxing.client.j2se.MatrixToImageWriter
 import com.google.zxing.qrcode.QRCodeWriter
 import org.springframework.beans.factory.annotation.Value
+import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 import java.io.ByteArrayOutputStream
 
@@ -40,9 +42,7 @@ class AnswerService(
             if (it == null) throw QrCodeNotFoundException()
 
             // list 형식으로 답변 리스트 출력
-            it.answer?.map { answer ->
-                answer.url
-            } ?: ArrayList()
+            it.answer ?: ArrayList()
         }
 
 
@@ -65,6 +65,14 @@ class AnswerService(
             return outputStream.toByteArray()
         }
     }
+
+    fun deleteAnswer(id: Long) =
+        answerRepository.findByIdOrNull(id).let {
+            if (it == null) throw AnswerNotFoundException()
+
+            answerRepository.delete(it)
+        }
+
 
     private fun generateUniqueCode() =
         (1..10)

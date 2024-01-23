@@ -59,4 +59,10 @@ class ApiController(
     @GetMapping("/answer/list/{code}")
     fun answerList(@PathVariable("code") code: String) =
         BasicResponse.ok(answerService.answerList(code))
+
+    @DeleteMapping("/admin/answer/delete/{answerId}")
+    fun deleteAnswer(@PathVariable("answerId") answerId: Long) =
+        BasicResponse.ok(
+            answerService.deleteAnswer(answerId).run {
+                BasicResponse.MsgResponse("답변을 삭제하였습니다.")})
 }
