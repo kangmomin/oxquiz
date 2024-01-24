@@ -29,8 +29,8 @@ dependencies {
 	// qr 생성용
 	implementation("com.google.zxing:core:3.4.1")
 	implementation("com.google.zxing:javase:3.4.1")
-	
-	runtimeOnly("com.mysql:mysql-connector-j")
+    implementation("org.postgresql:postgresql")
+
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
 }
 
