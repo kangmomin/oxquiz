@@ -9,7 +9,7 @@ class WebMvcConfig : WebMvcConfigurer {
 
     override fun addCorsMappings(registry: CorsRegistry) {
         registry.addMapping("/**")
-            .allowedOrigins("http://localhost")
+            .allowedOrigins("http://127.0.0.1:5500")
             .allowCredentials(true)
             .allowedMethods(*ALLOWED_METHOD_NAMES.split(",".toRegex()).dropLastWhile { it.isEmpty() }
                 .toTypedArray())
