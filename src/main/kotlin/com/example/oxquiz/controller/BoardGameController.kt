@@ -29,6 +29,6 @@ class BoardGameController(
     @PatchMapping("/category/update")
     fun updateRow(@RequestBody updateCategoryRequest: UpdateCategoryRequest) =
         categoryService.updateCategory(updateCategoryRequest).run {
-            BasicResponse.ok("카테고리 이름을 수정하였습니다.")
+            BasicResponse.okMsg("카테고리 이름을 수정하였습니다.")
         }
 }
