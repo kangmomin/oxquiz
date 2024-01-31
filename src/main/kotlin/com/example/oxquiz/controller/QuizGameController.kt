@@ -1,7 +1,7 @@
 package com.example.oxquiz.controller
 
-import com.example.oxquiz.controller.request.AddAnswerRequest
-import com.example.oxquiz.controller.request.AddQuizRequest
+import com.example.oxquiz.controller.request.quiz.AddAnswerRequest
+import com.example.oxquiz.controller.request.quiz.AddQuizRequest
 import com.example.oxquiz.global.common.BasicResponse
 import com.example.oxquiz.service.quiz.AnswerService
 import com.example.oxquiz.service.quiz.QuizService
@@ -50,7 +50,8 @@ class QuizGameController(
 
     @PostMapping("/answer/add/{qrcode}")
     fun addAnswer(@PathVariable("qrcode") qrcode: String,
-                  @RequestBody addAnswerRequest: AddAnswerRequest) =
+                  @RequestBody addAnswerRequest: AddAnswerRequest
+    ) =
         answerService.addAnswer(code =  qrcode, url = addAnswerRequest.url).run {
             BasicResponse.created("답변이 정상적으로 작성되었습니다.")
         }

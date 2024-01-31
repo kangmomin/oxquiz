@@ -1,4 +1,4 @@
-package com.example.oxquiz.controller.request
+package com.example.oxquiz.controller.request.quiz
 
 import jakarta.validation.constraints.NotEmpty
 
