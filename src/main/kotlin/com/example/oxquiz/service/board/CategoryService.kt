@@ -1,6 +1,7 @@
 package com.example.oxquiz.service.board
 
 import com.example.oxquiz.controller.request.board.AddCategoryRequest
+import com.example.oxquiz.controller.request.board.UpdateCategoryRequest
 import com.example.oxquiz.entity.board.Category
 import com.example.oxquiz.entity.board.Keyword
 import com.example.oxquiz.exception.CategoryNotFoundException
@@ -8,6 +9,7 @@ import com.example.oxquiz.exception.board.CategoryConflictException
 import com.example.oxquiz.exception.board.KeywordNotEnoughException
 import com.example.oxquiz.exception.board.KeywordTooManyException
 import com.example.oxquiz.repository.board.CategoryRepository
+import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 
@@ -53,5 +55,11 @@ class CategoryService(
             }
 
             it
+        }
+
+    fun updateCategory(updateCategoryRequest: UpdateCategoryRequest) =
+        categoryRepository.findByIdOrNull(updateCategoryRequest.id).let {
+            if (it == null) throw CategoryNotFoundException()
+            it.category = updateCategoryRequest.name
         }
 }

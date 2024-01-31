@@ -1,6 +1,7 @@
 package com.example.oxquiz.controller
 
 import com.example.oxquiz.controller.request.board.AddCategoryRequest
+import com.example.oxquiz.controller.request.board.UpdateCategoryRequest
 import com.example.oxquiz.global.common.BasicResponse
 import com.example.oxquiz.service.board.CategoryService
 import org.springframework.web.bind.annotation.*
@@ -23,5 +24,11 @@ class BoardGameController(
     fun boardByCategory(@PathVariable category: String) =
         categoryService.rowByCategory(category).let {
             BasicResponse.ok(it)
+        }
+
+    @PatchMapping("/board/update")
+    fun updateRow(@RequestBody updateCategoryRequest: UpdateCategoryRequest) =
+        categoryService.updateCategory(updateCategoryRequest).run {
+            BasicResponse.ok("카테고리 이름을 수정하였습니다.")
         }
 }
