@@ -1,4 +1,4 @@
-package com.example.oxquiz.exception
+package com.example.oxquiz.exception.quiz
 
 import com.example.oxquiz.global.exception.BasicException
 import com.example.oxquiz.global.exception.ErrorCode

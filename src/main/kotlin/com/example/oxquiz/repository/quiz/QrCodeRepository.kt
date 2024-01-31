@@ -1,6 +1,6 @@
-package com.example.oxquiz.repository
+package com.example.oxquiz.repository.quiz
 
-import com.example.oxquiz.entity.QrCode
+import com.example.oxquiz.entity.quiz.QrCode
 import org.springframework.data.jpa.repository.JpaRepository
 
 interface QrCodeRepository: JpaRepository<QrCode, Int> {

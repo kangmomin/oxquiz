@@ -1,6 +1,6 @@
-package com.example.oxquiz.repository
+package com.example.oxquiz.repository.quiz
 
-import com.example.oxquiz.entity.Answer
+import com.example.oxquiz.entity.quiz.Answer
 import org.springframework.data.jpa.repository.JpaRepository
 
 interface AnswerRepository: JpaRepository<Answer, Long> {

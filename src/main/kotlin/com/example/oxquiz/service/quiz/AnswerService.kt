@@ -1,12 +1,12 @@
-package com.example.oxquiz.service
+package com.example.oxquiz.service.quiz
 
-import com.example.oxquiz.entity.Answer
-import com.example.oxquiz.entity.QrCode
-import com.example.oxquiz.exception.AnswerAlreadyExist
-import com.example.oxquiz.exception.AnswerNotFoundException
-import com.example.oxquiz.exception.QrCodeNotFoundException
-import com.example.oxquiz.repository.AnswerRepository
-import com.example.oxquiz.repository.QrCodeRepository
+import com.example.oxquiz.entity.quiz.Answer
+import com.example.oxquiz.entity.quiz.QrCode
+import com.example.oxquiz.exception.quiz.AnswerAlreadyExist
+import com.example.oxquiz.exception.quiz.AnswerNotFoundException
+import com.example.oxquiz.exception.quiz.QrCodeNotFoundException
+import com.example.oxquiz.repository.quiz.AnswerRepository
+import com.example.oxquiz.repository.quiz.QrCodeRepository
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.client.j2se.MatrixToImageWriter
 import com.google.zxing.qrcode.QRCodeWriter
@@ -34,7 +34,8 @@ class AnswerService(
                 Answer(
                     id = null,
                     url = url,
-                    qrcodeId = it))
+                    qrcodeId = it)
+            )
         }
 
     fun answerList(code: String) =

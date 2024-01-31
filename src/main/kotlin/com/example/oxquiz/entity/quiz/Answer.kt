@@ -1,4 +1,4 @@
-package com.example.oxquiz.entity
+package com.example.oxquiz.entity.quiz
 
 import com.fasterxml.jackson.annotation.JsonIgnore
 import jakarta.persistence.*

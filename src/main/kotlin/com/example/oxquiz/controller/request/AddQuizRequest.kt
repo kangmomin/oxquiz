@@ -1,6 +1,6 @@
 package com.example.oxquiz.controller.request
 
-import com.example.oxquiz.entity.Quiz
+import com.example.oxquiz.entity.quiz.Quiz
 import jakarta.validation.constraints.NotEmpty
 import jakarta.validation.constraints.NotNull
 

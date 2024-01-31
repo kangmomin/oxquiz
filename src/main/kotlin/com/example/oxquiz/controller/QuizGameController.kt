@@ -3,15 +3,15 @@ package com.example.oxquiz.controller
 import com.example.oxquiz.controller.request.AddAnswerRequest
 import com.example.oxquiz.controller.request.AddQuizRequest
 import com.example.oxquiz.global.common.BasicResponse
-import com.example.oxquiz.service.AnswerService
-import com.example.oxquiz.service.QuizService
+import com.example.oxquiz.service.quiz.AnswerService
+import com.example.oxquiz.service.quiz.QuizService
 import jakarta.validation.Valid
 import org.springframework.http.HttpHeaders
 import org.springframework.http.MediaType
 import org.springframework.web.bind.annotation.*
 
 @RestController
-class ApiController(
+class QuizGameController(
     private val quizService: QuizService,
     private val answerService: AnswerService
 ) {

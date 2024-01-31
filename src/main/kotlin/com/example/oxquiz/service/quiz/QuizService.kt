@@ -1,9 +1,9 @@
-package com.example.oxquiz.service
+package com.example.oxquiz.service.quiz
 
-import com.example.oxquiz.entity.Quiz
-import com.example.oxquiz.exception.QuizAlreadyExistException
-import com.example.oxquiz.exception.QuizNotFoundException
-import com.example.oxquiz.repository.QuizRepository
+import com.example.oxquiz.entity.quiz.Quiz
+import com.example.oxquiz.exception.quiz.QuizAlreadyExistException
+import com.example.oxquiz.exception.quiz.QuizNotFoundException
+import com.example.oxquiz.repository.quiz.QuizRepository
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 

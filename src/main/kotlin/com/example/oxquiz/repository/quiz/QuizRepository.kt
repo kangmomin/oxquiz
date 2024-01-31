@@ -1,6 +1,6 @@
-package com.example.oxquiz.repository
+package com.example.oxquiz.repository.quiz
 
-import com.example.oxquiz.entity.Quiz
+import com.example.oxquiz.entity.quiz.Quiz
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.stereotype.Repository
 
