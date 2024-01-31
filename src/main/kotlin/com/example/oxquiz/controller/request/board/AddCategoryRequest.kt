@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import jakarta.validation.constraints.NotEmpty
 
 data class AddCategoryRequest (
-    @JsonProperty("category_name")
+    @JsonProperty("categoryName")
     @NotEmpty
     val name: String,
 
