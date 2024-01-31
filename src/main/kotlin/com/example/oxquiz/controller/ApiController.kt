@@ -2,7 +2,6 @@ package com.example.oxquiz.controller
 
 import com.example.oxquiz.controller.request.AddAnswerRequest
 import com.example.oxquiz.controller.request.AddQuizRequest
-import com.example.oxquiz.entity.constant.GradeEnums
 import com.example.oxquiz.global.common.BasicResponse
 import com.example.oxquiz.service.AnswerService
 import com.example.oxquiz.service.QuizService
@@ -20,12 +19,8 @@ class ApiController(
     @GetMapping("/quiz/list")
     fun quizList(
         @RequestParam(
-            name = "grade",
-            defaultValue = "ELEMENTARY") grade: GradeEnums,
-        @RequestParam(
-            name = "level",
-            defaultValue = "1") level: Int
-    ) = BasicResponse.ok(quizService.findQuiz(grade, level))
+            name = "grade") category: String
+    ) = BasicResponse.ok(quizService.findQuiz(category))
 
     @GetMapping("/admin/quiz/list")
     fun adminQuizList() =

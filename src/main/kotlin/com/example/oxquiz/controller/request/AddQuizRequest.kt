@@ -1,17 +1,15 @@
 package com.example.oxquiz.controller.request
 
 import com.example.oxquiz.entity.Quiz
-import com.example.oxquiz.entity.constant.GradeEnums
+import jakarta.validation.constraints.NotEmpty
 import jakarta.validation.constraints.NotNull
 
 data class AddQuizRequest (
     @NotNull
     val content: String,
 
-    @NotNull
-    val grade: GradeEnums,
-
-    val level: Int,
+    @NotEmpty
+    val category: String,
 
     @NotNull
     val answer: String,
@@ -19,8 +17,7 @@ data class AddQuizRequest (
     fun toEntity() =
         Quiz(
             id = null,
-            content,
-            grade,
-            level,
-            answer)
+            content = content,
+            answer = answer,
+            category = category)
 }

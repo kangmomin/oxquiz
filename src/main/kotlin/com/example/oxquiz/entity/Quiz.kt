@@ -1,6 +1,5 @@
 package com.example.oxquiz.entity
 
-import com.example.oxquiz.entity.constant.GradeEnums
 import jakarta.persistence.*
 
 @Entity
@@ -17,14 +16,8 @@ class Quiz(
         unique = true)
     var content: String,
 
-    @Enumerated(EnumType.STRING)
-    @Column(
-        nullable = false,
-        updatable = true)
-    var grade: GradeEnums,
-
-    @Column(nullable = false)
-    var level: Int,
+    @Column(nullable = false,)
+    var category: String,
 
     /**
      * 정답

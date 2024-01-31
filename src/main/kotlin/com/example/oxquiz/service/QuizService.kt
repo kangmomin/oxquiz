@@ -1,7 +1,6 @@
 package com.example.oxquiz.service
 
 import com.example.oxquiz.entity.Quiz
-import com.example.oxquiz.entity.constant.GradeEnums
 import com.example.oxquiz.exception.QuizAlreadyExistException
 import com.example.oxquiz.exception.QuizNotFoundException
 import com.example.oxquiz.repository.QuizRepository
@@ -14,8 +13,8 @@ class QuizService(
     private val quizRepository: QuizRepository
 ) {
 
-    fun findQuiz(grade: GradeEnums, level: Int) =
-        quizRepository.findAllByGradeAndLevel(grade, level)
+    fun findQuiz(category: String) =
+        quizRepository.findAllByCategory(category)
 
     fun findAllQuiz() = quizRepository.findAll()
 
