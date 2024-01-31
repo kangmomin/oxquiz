@@ -19,7 +19,7 @@ class ApiController(
     @GetMapping("/quiz/list")
     fun quizList(
         @RequestParam(
-            name = "grade") category: String
+            name = "category") category: String
     ) = BasicResponse.ok(quizService.findQuiz(category))
 
     @GetMapping("/admin/quiz/list")
