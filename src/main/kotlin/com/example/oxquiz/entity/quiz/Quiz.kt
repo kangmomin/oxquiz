@@ -1,5 +1,6 @@
 package com.example.oxquiz.entity.quiz
 
+import com.example.oxquiz.entity.category.Category
 import jakarta.persistence.*
 
 @Entity
@@ -14,10 +15,14 @@ class Quiz(
     @Column(
         updatable = true,
         unique = true)
-    var content: String,
+    var content: String?,
 
-    @Column(nullable = false,)
-    var category: String,
+    @ManyToOne(fetch = FetchType.LAZY,)
+    @JoinColumn(
+        nullable = false,
+        updatable = false,
+        name = "category_id")
+    var category: Category?,
 
     /**
      * 정답
@@ -25,5 +30,5 @@ class Quiz(
     @Column(
         nullable = false,
         unique = true)
-    var answer: String
+    var answer: String?
 )

@@ -8,16 +8,9 @@ data class AddQuizRequest (
     @NotNull
     val content: String,
 
-    @NotEmpty
-    val category: String,
+    @NotNull
+    val categoryId: Long,
 
     @NotNull
     val answer: String,
-) {
-    fun toEntity() =
-        Quiz(
-            id = null,
-            content = content,
-            answer = answer,
-            category = category)
-}
+)

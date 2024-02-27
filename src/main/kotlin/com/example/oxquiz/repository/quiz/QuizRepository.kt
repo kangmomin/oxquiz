@@ -1,5 +1,6 @@
 package com.example.oxquiz.repository.quiz
 
+import com.example.oxquiz.entity.category.Category
 import com.example.oxquiz.entity.quiz.Quiz
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.stereotype.Repository
@@ -7,6 +8,6 @@ import org.springframework.stereotype.Repository
 @Repository
 interface QuizRepository: JpaRepository<Quiz, Long> {
 
-    fun findAllByCategory(category: String): List<Quiz>
+    fun findAllByCategory(category: Category): List<Quiz>
     fun existsByAnswerOrContent(answer: String, content: String): Boolean
 }

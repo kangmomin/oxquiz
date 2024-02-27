@@ -1,5 +1,6 @@
 package com.example.oxquiz.entity.board
 
+import com.example.oxquiz.entity.category.Category
 import com.fasterxml.jackson.annotation.JsonIgnore
 import jakarta.persistence.*
 

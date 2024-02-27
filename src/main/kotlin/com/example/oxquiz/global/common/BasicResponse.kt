@@ -2,6 +2,7 @@ package com.example.oxquiz.global.common
 
 import com.example.oxquiz.global.exception.ErrorCode
 import org.springframework.http.HttpHeaders
+import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 
 data class BasicResponse<T> (
@@ -23,9 +24,17 @@ data class BasicResponse<T> (
             .status(200)
             .body(data)
 
-        fun okMsg(msg: String) = ResponseEntity
+        fun ok(data: String) = ResponseEntity
             .status(200)
-            .body(MsgResponse(msg))
+            .body(MsgResponse(data))
+
+        fun customStatus(data: Any, httpStatus: HttpStatus) = ResponseEntity
+            .status(httpStatus)
+            .body(data)
+
+        fun customStatus(data: String, httpStatus: HttpStatus) = ResponseEntity
+            .status(httpStatus)
+            .body(MsgResponse(data))
 
         fun created(data: Any?) = ResponseEntity
             .status(201)

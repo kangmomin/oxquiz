@@ -28,7 +28,7 @@ class QuizGameController(
 
     @PostMapping("/admin/quiz/add")
     fun quizAdd(@RequestBody @Valid addQuizRequest: AddQuizRequest) =
-        quizService.quizAdd(addQuizRequest.toEntity()).run {
+        quizService.quizAdd(addQuizRequest).run {
             BasicResponse.created(
                 BasicResponse.MsgResponse("퀴즈가 생성되었습니다."))
         }

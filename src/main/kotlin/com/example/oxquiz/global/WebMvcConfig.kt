@@ -9,10 +9,9 @@ class WebMvcConfig : WebMvcConfigurer {
 
     override fun addCorsMappings(registry: CorsRegistry) {
         registry.addMapping("/**")
-            .allowedOrigins("http://127.0.0.1:5500")
+            .allowedOriginPatterns("*")
             .allowCredentials(true)
-            .allowedMethods(*ALLOWED_METHOD_NAMES.split(",".toRegex()).dropLastWhile { it.isEmpty() }
-                .toTypedArray())
+            .allowedMethods("*")
     }
 
     companion object {
