@@ -2,6 +2,7 @@ package com.example.oxquiz.controller
 
 import com.example.oxquiz.controller.request.quiz.AddAnswerRequest
 import com.example.oxquiz.controller.request.quiz.AddQuizRequest
+import com.example.oxquiz.controller.response.QuizListResponse
 import com.example.oxquiz.global.common.BasicResponse
 import com.example.oxquiz.service.quiz.AnswerService
 import com.example.oxquiz.service.quiz.QuizService
@@ -24,7 +25,14 @@ class QuizGameController(
 
     @GetMapping("/admin/quiz/list")
     fun adminQuizList() =
-        BasicResponse.ok(quizService.findAllQuiz())
+        BasicResponse.ok(quizService.findAllQuiz().map {
+            QuizListResponse(
+                quizId = it.id!!,
+                answer = it.answer!!,
+                content = it.content!!,
+                category = it.category!!.category!!
+                )
+        })
 
     @PostMapping("/admin/quiz/add")
     fun quizAdd(@RequestBody @Valid addQuizRequest: AddQuizRequest) =
