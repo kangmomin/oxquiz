@@ -23,11 +23,18 @@ class CategoryService(
 
     fun storeCategory(storeCategoryRequests: List<StoreCategoryRequest>) {
         storeCategoryRequests.forEach {storeCategoryRequest ->
-            val isExistCategory = customCategoryRepository.isExistCategory(
-                storeCategoryRequest.id,
-                storeCategoryRequest.name,
-                storeCategoryRequest.type)
-            if (isExistCategory) throw CategoryConflictException()
+            if (storeCategoryRequest.id == null) {
+                val isExistCategory = customCategoryRepository.isExistCategory(
+                    categoryId = null,
+                    categoryName = storeCategoryRequest.name,
+                    type = storeCategoryRequest.type)
+                if (isExistCategory) throw CategoryConflictException()
+            } else {
+                val isExistCategory = customCategoryRepository.isExistCategory(
+                    storeCategoryRequest.id, null, null)
+
+                if (!isExistCategory) throw CategoryNotFoundException()
+            }
 
             if (storeCategoryRequest.id == null) createCategory(storeCategoryRequest)
             else updateCategory(storeCategoryRequest)
