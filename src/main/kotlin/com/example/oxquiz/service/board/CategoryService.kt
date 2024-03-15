@@ -6,8 +6,8 @@ import com.example.oxquiz.entity.category.Category
 import com.example.oxquiz.entity.category.constant.CategoryEnums
 import com.example.oxquiz.exception.CategoryNotFoundException
 import com.example.oxquiz.exception.board.CategoryConflictException
-import com.example.oxquiz.repository.category.CategoryRepository
 import com.example.oxquiz.repository.board.KeywordRepository
+import com.example.oxquiz.repository.category.CategoryRepository
 import com.example.oxquiz.repository.category.customRepository.CustomCategoryRepository
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
