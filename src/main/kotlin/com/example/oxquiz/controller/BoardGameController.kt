@@ -1,6 +1,5 @@
 package com.example.oxquiz.controller
 
-import com.example.oxquiz.controller.request.StoreCategoryRequest
 import com.example.oxquiz.controller.request.board.UpdateKeywordRequest
 import com.example.oxquiz.global.common.BasicResponse
 import com.example.oxquiz.service.board.CategoryService
