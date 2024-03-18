@@ -29,8 +29,6 @@ class Quiz(
     /**
      * 정답
      */
-    @Column(
-        nullable = false,
-        unique = true)
+    @Column(nullable = false,)
     var answer: String?
 )
