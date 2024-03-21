@@ -1,7 +1,8 @@
 package com.example.oxquiz.service.board
 
 import com.example.oxquiz.controller.request.StoreCategoryRequest
-import com.example.oxquiz.controller.request.board.UpdateKeywordRequest
+import com.example.oxquiz.controller.request.board.StoreBoardRequest
+import com.example.oxquiz.entity.board.Keyword
 import com.example.oxquiz.entity.category.Category
 import com.example.oxquiz.entity.category.constant.CategoryEnums
 import com.example.oxquiz.exception.CategoryNotFoundException
@@ -40,17 +41,35 @@ class CategoryService(
             it.category = storeCategoryRequest.name
         }
 
-    private fun createCategory(storeCategoryRequest: StoreCategoryRequest) =
-        categoryRepository.save(
-            Category(
-                type = storeCategoryRequest.type,
-                category = storeCategoryRequest.name,
-                id = null,
-                quiz = null,
-                keywords = null,))
+    private fun createCategory(storeCategoryRequest: StoreCategoryRequest) {
+        var keywords: MutableList<Keyword>? = null
+
+        val category = Category(
+            type = storeCategoryRequest.type,
+            category = storeCategoryRequest.name,
+            id = null,
+            quiz = null,
+            keywords = null,
+            order = null
+        )
+        if (storeCategoryRequest.type == CategoryEnums.BOARD) {
+            keywords = ArrayList()
+            for (i: Int in 0..3)
+                keywords.add(
+                    Keyword(
+                        id = null,
+                        category = category,
+                        content = ""),
+                )
+        }
+
+        category.keywords = keywords
+
+        categoryRepository.save(category)
+    }
 
     fun rowByCategory(categoryName: String) =
-        categoryRepository.findByCategory(categoryName).let {
+        categoryRepository.findAllByCategoryAndType(categoryName).let {
             if (it == null) throw CategoryNotFoundException()
             // fetch가 lazy라 keyword 들 호출용
             it.keywords!!.map { keyword ->
@@ -61,21 +80,30 @@ class CategoryService(
         }
 
 
-    fun updateKeyword(updateKeywordRequest: List<UpdateKeywordRequest>) =
-        updateKeywordRequest.let {
-            val ids = it.map { updateKeyword ->
-                updateKeyword.keywordId
-            }
+    fun updateRow(storeBoardRequests: List<StoreBoardRequest>) {
+        val categories = storeBoardRequests.map {
+            it.category
+        }
 
-            val keywords = keywordRepository.findAllById(ids)
+        val categoryEntities = categoryRepository.findAllByCategoryInAndType(categories)
+        if (categoryEntities.isEmpty()) throw CategoryNotFoundException()
 
-            keywords.forEachIndexed { idx, keyword ->
-                updateKeywordRequest.map { singleUpdateKeywordRequest ->
-                    if (keyword.id == singleUpdateKeywordRequest.keywordId)
-                        keyword.content = updateKeywordRequest[idx].content
+        categoryEntities.forEach { category ->
+             storeBoardRequests.forEach { sbr ->
+                if (category.category == sbr.category) {
+                    category.updateKeywords(sbr.keywords)
+                    category.order = sbr.order
                 }
             }
         }
+    }
 
     fun categoryList(type: CategoryEnums) = categoryRepository.findByType(type)
+    fun boardList() =
+        categoryRepository.findByType().map {
+            it.keywords!!.forEach {
+                it.category
+            }
+            it
+        }
 }

@@ -8,6 +8,11 @@ import org.springframework.stereotype.Repository
 @Repository
 interface CategoryRepository: JpaRepository<Category, Long> {
     fun existsByCategory(category: String): Boolean
-    fun findByCategory(category: String): Category?
-    fun findByType(type: CategoryEnums): List<Category>
+    /** quiz 를 위한 겁색 */
+    fun findByCategoryAndType(category: String, type: CategoryEnums = CategoryEnums.OXQUIZ): Category?
+
+    /** board 를 위한 겁색 */
+    fun findAllByCategoryInAndType(category: List<String>, type: CategoryEnums = CategoryEnums.BOARD): List<Category>
+    fun findAllByCategoryAndType(category: String, type: CategoryEnums = CategoryEnums.BOARD): Category?
+    fun findByType(type: CategoryEnums = CategoryEnums.BOARD): List<Category>
 }

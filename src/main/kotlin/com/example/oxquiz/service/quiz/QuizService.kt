@@ -20,7 +20,7 @@ class QuizService(
 ) {
 
     fun findQuiz(category: String) =
-        categoryRepository.findByCategory(category).let {
+        categoryRepository.findByCategoryAndType(category).let {
             if (it == null) throw CategoryNotFoundException()
             quizRepository.findAllByCategory(it)
         }
