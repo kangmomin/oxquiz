@@ -1,6 +1,7 @@
 package com.example.oxquiz.entity.quiz
 
 import com.example.oxquiz.entity.category.Category
+import com.fasterxml.jackson.annotation.JsonIgnore
 import jakarta.persistence.*
 
 @Entity
@@ -18,6 +19,7 @@ class Quiz(
     var content: String?,
 
     @ManyToOne(fetch = FetchType.LAZY,)
+    @JsonIgnore
     @JoinColumn(
         nullable = false,
         updatable = false,
