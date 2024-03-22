@@ -24,12 +24,26 @@ class Category (
         fetch = FetchType.LAZY,
         mappedBy = "category",
         cascade = [CascadeType.ALL])
-    var keywords: List<Keyword>?,
+    var keywords: MutableList<Keyword>?,
 
     @OneToMany(
         fetch = FetchType.LAZY,
         mappedBy = "category",
         cascade = [CascadeType.ALL]
     )
-    var quiz: List<Quiz>?
-)
+    var quiz: List<Quiz>?,
+
+    @Column(
+        nullable = true,
+        name = "order_number"
+    )
+    var order: Long?
+) {
+    fun updateKeywords(keywords: List<String>) {
+        this.keywords = this.keywords!!.mapIndexed {idx, it ->
+            it.content = keywords[idx]
+
+            return@mapIndexed it
+        }.toMutableList()
+    }
+}
