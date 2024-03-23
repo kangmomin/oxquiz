@@ -1,5 +1,6 @@
 package com.example.oxquiz.service.quiz
 
+import com.example.oxquiz.controller.request.QuizOrderUpdateRequest
 import com.example.oxquiz.controller.request.quiz.AddQuizRequest
 import com.example.oxquiz.entity.quiz.Quiz
 import com.example.oxquiz.exception.CategoryNotFoundException
@@ -52,4 +53,18 @@ class QuizService(
             if (!it) throw QuizNotFoundException()
             quizRepository.deleteById(quizId)
         }
+
+    fun updateOrder(order: List<QuizOrderUpdateRequest>) {
+        val ids = order.map {
+            it.quizId
+        }.toMutableList()
+
+        val quizzes = quizRepository.findAllByIdIn(ids)
+
+        quizzes.forEach {quizEntity ->
+            order.forEach {
+                if (quizEntity.id == it.quizId) quizEntity.order = it.order
+            }
+        }
+    }
 }
