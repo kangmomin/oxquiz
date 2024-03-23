@@ -9,5 +9,5 @@ import org.springframework.stereotype.Repository
 interface QuizRepository: JpaRepository<Quiz, Long> {
 
     fun findAllByCategory(category: Category): List<Quiz>
-    fun existsByAnswerOrContent(answer: String, content: String): Boolean
+    fun existsByAnswerOrContentAndCategoryId(answer: String, content: String, category_id: Long): Boolean
 }

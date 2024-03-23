@@ -17,9 +17,9 @@ class Quiz(
         unique = true)
     var content: String?,
 
-    @ManyToOne(fetch = FetchType.LAZY,)
+    @ManyToOne(fetch = FetchType.LAZY,
+        cascade = [CascadeType.PERSIST])
     @JoinColumn(
-        nullable = false,
         updatable = false,
         name = "category_id")
     var category: Category?,
@@ -27,8 +27,6 @@ class Quiz(
     /**
      * 정답
      */
-    @Column(
-        nullable = false,
-        unique = true)
+    @Column(nullable = false)
     var answer: String?
 )
