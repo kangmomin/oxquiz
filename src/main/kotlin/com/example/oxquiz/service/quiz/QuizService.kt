@@ -19,12 +19,12 @@ class QuizService(
 ) {
 
     fun findQuiz(category: String) =
-        categoryRepository.findByCategoryAndType(category).let {
+        categoryRepository.findByCategoryAndTypeOrderByOrder(category).let {
             if (it == null) throw CategoryNotFoundException()
             quizRepository.findAllByCategory(it)
         }
 
-    fun findAllQuiz() = quizRepository.findAll()
+    fun findAllQuiz() = quizRepository.findAllByOrderByOrder()
 
     fun quizAdd(addQuizRequest: AddQuizRequest) =
         addQuizRequest.let {
@@ -34,7 +34,8 @@ class QuizService(
                 id = null,
                 category = category,
                 answer = addQuizRequest.answer,
-                content = addQuizRequest.content
+                content = addQuizRequest.content,
+                order = addQuizRequest.order
             )
             if (isQuizExist(it.answer, it.content, it.categoryId)) throw QuizAlreadyExistException()
             quizRepository.save(quiz)

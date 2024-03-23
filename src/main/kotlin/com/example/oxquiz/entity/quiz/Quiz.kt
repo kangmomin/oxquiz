@@ -30,5 +30,14 @@ class Quiz(
      * 정답
      */
     @Column(nullable = false)
-    var answer: String?
+    var answer: String?,
+
+    /**
+     * 정렬하기
+     */
+    @Column(
+        name = "order_number",
+        nullable = false
+    )
+    var order: Long?,
 )
