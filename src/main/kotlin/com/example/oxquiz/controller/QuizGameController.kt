@@ -52,10 +52,10 @@ class QuizGameController(
     @PatchMapping("/admin/quiz/order")
     fun quizOrderUpdate(
         @RequestBody order: List<QuizOrderUpdateRequest>
-    ) =
-        BasicResponse.ok(
-            quizService.updateOrder(order)
-        )
+    ) {
+        quizService.updateOrder(order)
+        BasicResponse.ok("순번을 업데이트 하였습니다.")
+    }
 
     @GetMapping("/qrcode")
     fun qrcodeGenerate() =
