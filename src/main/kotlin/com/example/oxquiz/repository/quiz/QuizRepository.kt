@@ -9,6 +9,7 @@ import org.springframework.stereotype.Repository
 interface QuizRepository: JpaRepository<Quiz, Long> {
 
     fun findAllByCategory(category: Category): List<Quiz>
-    fun existsByAnswerOrContentAndCategory(answer: String, content: String, category: Category): Boolean
-    fun existsByContentAndCategory(content: String, category: Category): Boolean
+    fun findAllByOrderByOrder(): List<Quiz>
+    fun existsByAnswerOrContentAndCategoryId(answer: String, content: String, category_id: Long): Boolean
+    fun findAllByIdIn(id: MutableCollection<Long>): List<Quiz>
 }

@@ -18,10 +18,10 @@ class Quiz(
         unique = true)
     var content: String?,
 
-    @ManyToOne(fetch = FetchType.LAZY,)
+    @ManyToOne(fetch = FetchType.LAZY,
+        cascade = [CascadeType.PERSIST])
     @JsonIgnore
     @JoinColumn(
-        nullable = false,
         updatable = false,
         name = "category_id")
     var category: Category?,
@@ -29,8 +29,15 @@ class Quiz(
     /**
      * 정답
      */
+    @Column(nullable = false)
+    var answer: String?,
+
+    /**
+     * 정렬하기
+     */
     @Column(
-        nullable = false,
-        unique = true)
-    var answer: String?
+        name = "order_number",
+        nullable = false
+    )
+    var order: Long?,
 )
