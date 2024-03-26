@@ -1,6 +1,7 @@
 package com.example.oxquiz.service.quiz
 
 import com.example.oxquiz.controller.request.quiz.AddQuizRequest
+import com.example.oxquiz.entity.category.Category
 import com.example.oxquiz.entity.quiz.Quiz
 import com.example.oxquiz.exception.CategoryNotFoundException
 import com.example.oxquiz.exception.quiz.QuizAlreadyExistException
@@ -37,15 +38,17 @@ class QuizService(
                 answer = addQuizRequest.answer,
                 content = addQuizRequest.content
             )
-            if (isQuizExist(it.answer, it.content)) throw QuizAlreadyExistException()
+            if (isQuizExist(it.answer, it.content, category)) throw QuizAlreadyExistException()
             quizRepository.save(quiz)
         }
 
     /**
      * 문제가 이미 있다면 true 아니면 false
      */
-    private fun isQuizExist(answer: String, content: String) =
-        quizRepository.existsByAnswerOrContent(answer, content)
+    private fun isQuizExist(answer: String, content: String, category: Category): Boolean {
+        return if (answer.uppercase() == "O" || answer.uppercase() == "X") quizRepository.existsByContentAndCategory(content, category)
+        else quizRepository.existsByAnswerOrContentAndCategory(answer, content, category)
+    }
 
     fun quizDelete(quizId: Long) =
         quizRepository.existsById(quizId).let {
