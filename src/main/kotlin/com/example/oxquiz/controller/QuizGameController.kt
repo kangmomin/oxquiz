@@ -1,5 +1,6 @@
 package com.example.oxquiz.controller
 
+import com.example.oxquiz.controller.request.QuizOrderUpdateRequest
 import com.example.oxquiz.controller.request.quiz.AddAnswerRequest
 import com.example.oxquiz.controller.request.quiz.AddQuizRequest
 import com.example.oxquiz.controller.response.QuizListResponse
@@ -47,6 +48,14 @@ class QuizGameController(
             BasicResponse.ok(
                 BasicResponse.MsgResponse("문제가 삭제되었습니다."))
         }
+
+    @PatchMapping("/admin/quiz/order")
+    fun quizOrderUpdate(
+        @RequestBody order: List<QuizOrderUpdateRequest>
+    ) =
+        BasicResponse.ok(
+            quizService.updateOrder(order)
+        )
 
     @GetMapping("/qrcode")
     fun qrcodeGenerate() =

@@ -1,5 +1,6 @@
 package com.example.oxquiz.service.quiz
 
+import com.example.oxquiz.controller.request.QuizOrderUpdateRequest
 import com.example.oxquiz.controller.request.quiz.AddQuizRequest
 import com.example.oxquiz.entity.quiz.Quiz
 import com.example.oxquiz.exception.CategoryNotFoundException
@@ -19,12 +20,12 @@ class QuizService(
 ) {
 
     fun findQuiz(category: String) =
-        categoryRepository.findByCategoryAndType(category).let {
+        categoryRepository.findByCategoryAndTypeOrderByOrder(category).let {
             if (it == null) throw CategoryNotFoundException()
             quizRepository.findAllByCategory(it)
         }
 
-    fun findAllQuiz() = quizRepository.findAll()
+    fun findAllQuiz() = quizRepository.findAllByOrderByOrder()
 
     fun quizAdd(addQuizRequest: AddQuizRequest) =
         addQuizRequest.let {
@@ -34,21 +35,36 @@ class QuizService(
                 id = null,
                 category = category,
                 answer = addQuizRequest.answer,
-                content = addQuizRequest.content
+                content = addQuizRequest.content,
+                order = addQuizRequest.order
             )
-            if (isQuizExist(it.content)) throw QuizAlreadyExistException()
+            if (isQuizExist(it.answer, it.content, it.categoryId)) throw QuizAlreadyExistException()
             quizRepository.save(quiz)
         }
 
     /**
      * 문제가 이미 있다면 true 아니면 false
      */
-    private fun isQuizExist(content: String) =
-        quizRepository.existsByContent(content)
+    private fun isQuizExist(answer: String, content: String, categoryId: Long) =
+        quizRepository.existsByAnswerOrContentAndCategoryId(answer, content, categoryId)
 
     fun quizDelete(quizId: Long) =
         quizRepository.existsById(quizId).let {
             if (!it) throw QuizNotFoundException()
             quizRepository.deleteById(quizId)
         }
+
+    fun updateOrder(order: List<QuizOrderUpdateRequest>) {
+        val ids = order.map {
+            it.quizId
+        }.toMutableList()
+
+        val quizzes = quizRepository.findAllByIdIn(ids)
+
+        quizzes.forEach {quizEntity ->
+            order.forEach {
+                if (quizEntity.id == it.quizId) quizEntity.order = it.order
+            }
+        }
+    }
 }
