@@ -10,6 +10,7 @@ import com.example.oxquiz.service.quiz.QuizService
 import jakarta.validation.Valid
 import org.springframework.http.HttpHeaders
 import org.springframework.http.MediaType
+import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 
 @RestController
@@ -52,9 +53,9 @@ class QuizGameController(
     @PatchMapping("/admin/quiz/order")
     fun quizOrderUpdate(
         @RequestBody order: List<QuizOrderUpdateRequest>
-    ) {
+    ): ResponseEntity<BasicResponse.MsgResponse> {
         quizService.updateOrder(order)
-        BasicResponse.ok("순번을 업데이트 하였습니다.")
+        return BasicResponse.ok("순번을 업데이트 하였습니다.")
     }
 
     @GetMapping("/qrcode")
@@ -68,9 +69,9 @@ class QuizGameController(
     @PostMapping("/answer/add/{qrcode}")
     fun addAnswer(@PathVariable("qrcode") qrcode: String,
                   @RequestBody addAnswerRequest: AddAnswerRequest
-    ) =
+    ): ResponseEntity<BasicResponse.MsgResponse> =
         answerService.addAnswer(code =  qrcode, url = addAnswerRequest.url).run {
-            BasicResponse.created("답변이 정상적으로 작성되었습니다.")
+            return BasicResponse.created("답변이 정상적으로 작성되었습니다.")
         }
 
     @GetMapping("/answer/list/{code}")

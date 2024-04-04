@@ -6,6 +6,7 @@ import com.example.oxquiz.controller.response.CategoryWithKeywordResponse
 import com.example.oxquiz.global.common.BasicResponse
 import com.example.oxquiz.service.board.CategoryService
 import jakarta.validation.Valid
+import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 
 @RestController
@@ -44,8 +45,8 @@ class BoardGameController(
     @PatchMapping("/board/update")
     fun addBoardGame(
         @RequestBody @Valid storeBoardRequests: List<StoreBoardRequest>
-    ) {
+    ): ResponseEntity<BasicResponse.MsgResponse> {
         categoryService.updateRow(storeBoardRequests)
-        BasicResponse.ok("업데이트를 완료했습니다.")
+        return BasicResponse.ok("업데이트를 완료했습니다.")
     }
 }
