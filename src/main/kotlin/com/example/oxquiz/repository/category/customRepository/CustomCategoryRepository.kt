@@ -1,6 +1,5 @@
 package com.example.oxquiz.repository.category.customRepository
 
-import com.example.oxquiz.entity.category.QCategory
 import com.example.oxquiz.entity.category.QCategory.category1
 import com.example.oxquiz.entity.category.constant.CategoryEnums
 import com.querydsl.jpa.impl.JPAQueryFactory

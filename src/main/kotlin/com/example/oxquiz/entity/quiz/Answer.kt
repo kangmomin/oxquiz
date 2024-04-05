@@ -12,8 +12,10 @@ data class Answer (
 
     @Column(
         nullable = false,
-        unique = true,
-        updatable = false)
+        unique = false,
+        updatable = false,
+        columnDefinition = "TEXT",
+    )
     var url: String?,
 
     @ManyToOne(fetch = FetchType.LAZY)

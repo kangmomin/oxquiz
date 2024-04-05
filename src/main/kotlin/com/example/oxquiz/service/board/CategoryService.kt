@@ -1,14 +1,15 @@
 package com.example.oxquiz.service.board
 
 import com.example.oxquiz.controller.request.StoreCategoryRequest
+import com.example.oxquiz.controller.request.board.CreateBoard
 import com.example.oxquiz.controller.request.board.StoreBoardRequest
 import com.example.oxquiz.entity.board.Keyword
 import com.example.oxquiz.entity.category.Category
 import com.example.oxquiz.entity.category.constant.CategoryEnums
 import com.example.oxquiz.exception.CategoryNotFoundException
 import com.example.oxquiz.exception.board.CategoryConflictException
-import com.example.oxquiz.repository.category.CategoryRepository
 import com.example.oxquiz.repository.board.KeywordRepository
+import com.example.oxquiz.repository.category.CategoryRepository
 import com.example.oxquiz.repository.category.customRepository.CustomCategoryRepository
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
@@ -42,13 +43,46 @@ class CategoryService(
         }
     }
 
+    fun createBoardCategories(dtos: List<CreateBoard>) {
+        val categories = categoryRepository.findByType(CategoryEnums.BOARD)
+        categories.forEach {
+            categoryRepository.delete(it)
+        }
+        dtos.forEach {
+            createBoardCategory(it)
+        }
+    }
+
+    fun createBoardCategory(dto: CreateBoard) {
+        val category = Category(
+            type = CategoryEnums.BOARD,
+            category = dto.category,
+            id = null,
+            quiz = null,
+            keywords = null,
+            order = null
+        )
+
+        var keywords: MutableList<Keyword>? = dto.keywords.map {
+            Keyword(
+                id = null,
+                category = category,
+                content = it
+            )
+        }.toMutableList()
+
+        category.keywords = keywords
+
+        categoryRepository.save(category)
+    }
+
     private fun updateCategory(storeCategoryRequest: StoreCategoryRequest) =
         categoryRepository.findByIdOrNull(storeCategoryRequest.id).let {
             if (it == null) throw CategoryNotFoundException()
             it.category = storeCategoryRequest.name
         }
 
-    private fun createCategory(storeCategoryRequest: StoreCategoryRequest) {
+    fun createCategory(storeCategoryRequest: StoreCategoryRequest) {
         var keywords: MutableList<Keyword>? = null
 
         val category = Category(

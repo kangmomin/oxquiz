@@ -4,5 +4,5 @@ class BoardListResponse (
     val categoryId: Long,
     val categoryName: String,
     val keywords: List<String>,
-    val order: Long
+    val order: Long?
 )

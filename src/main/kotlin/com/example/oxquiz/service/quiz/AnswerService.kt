@@ -1,5 +1,6 @@
 package com.example.oxquiz.service.quiz
 
+import com.example.oxquiz.controller.response.QRResponse
 import com.example.oxquiz.entity.quiz.Answer
 import com.example.oxquiz.entity.quiz.QrCode
 import com.example.oxquiz.exception.quiz.AnswerAlreadyExist
@@ -47,7 +48,7 @@ class AnswerService(
         }
 
 
-    fun generateQrCode(): ByteArray {
+    fun generateQrCode(): QRResponse {
         var uniqueKey: String
         val codes = qrCodeRepository.findAll().map {
             it.code
@@ -58,13 +59,19 @@ class AnswerService(
         } while(uniqueKey in codes)
 
         val qrCode = QRCodeWriter()
-        val encodedQrCode = qrCode.encode("${basicUrl}${uniqueKey}", BarcodeFormat.QR_CODE, 400, 400)
+        val url = "${basicUrl}pages/canvas.html?qrcode=${uniqueKey}"
+        val encodedQrCode = qrCode.encode(url, BarcodeFormat.QR_CODE, 400, 400)
 
         qrCodeRepository.save(QrCode(uniqueKey))
-        ByteArrayOutputStream().use { outputStream ->
+        val byteArray = ByteArrayOutputStream().use { outputStream ->
             MatrixToImageWriter.writeToStream(encodedQrCode, "PNG", outputStream)
-            return outputStream.toByteArray()
+            outputStream.toByteArray()
         }
+
+        return QRResponse(
+            qrcode = byteArray,
+            uniqueKey = uniqueKey
+        )
     }
 
     fun deleteAnswer(id: Long) =
@@ -75,7 +82,7 @@ class AnswerService(
         }
 
 
-    private fun generateUniqueCode() =
+    fun generateUniqueCode() =
         (1..10)
             .map { "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".random() }
             .joinToString("")

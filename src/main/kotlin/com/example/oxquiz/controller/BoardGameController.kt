@@ -1,18 +1,23 @@
 package com.example.oxquiz.controller
 
+import com.example.oxquiz.controller.request.board.CreateBoard
 import com.example.oxquiz.controller.request.board.StoreBoardRequest
-import com.example.oxquiz.controller.request.board.UpdateKeywordRequest
 import com.example.oxquiz.controller.response.BoardListResponse
 import com.example.oxquiz.global.common.BasicResponse
 import com.example.oxquiz.service.board.CategoryService
 import jakarta.validation.Valid
-import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 
 @RestController
 class BoardGameController(
     private val categoryService: CategoryService
 ) {
+
+    @PostMapping("/board")
+    fun createBoard(@RequestBody body: List<CreateBoard>) {
+        categoryService.createBoardCategories(body)
+    }
+
 
     @GetMapping("/board/{category}")
     fun boardByCategory(@PathVariable category: String) =
@@ -28,7 +33,7 @@ class BoardGameController(
                     categoryId = it.id!!,
                     categoryName = it.category!!,
                     keywords = it.keywords!!.map { k -> k.content!! },
-                    order = it.order!!
+                    order = it.order
                 )
             }
         )

@@ -1,8 +1,7 @@
-version: '3'
+version: "3"
 services:
   app:
     build: .
     image: koldin/oxquiz-app:latest
     ports:
       - "80:80"
-    restart: always

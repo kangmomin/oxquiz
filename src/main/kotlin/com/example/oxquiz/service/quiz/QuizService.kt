@@ -20,9 +20,9 @@ class QuizService(
 ) {
 
     fun findQuiz(category: String) =
-        categoryRepository.findByCategoryAndTypeOrderByOrder(category).let {
+        categoryRepository.findByCategoryAndTypeOrderByOrderAsc(category).let {
             if (it == null) throw CategoryNotFoundException()
-            quizRepository.findAllByCategory(it)
+            quizRepository.findAllByCategoryOrderByOrderAsc(it)
         }
 
     fun findAllQuiz() = quizRepository.findAllByOrderByOrder()
@@ -46,7 +46,7 @@ class QuizService(
      * 문제가 이미 있다면 true 아니면 false
      */
     private fun isQuizExist(answer: String, content: String, categoryId: Long) =
-        quizRepository.existsByAnswerOrContentAndCategoryId(answer, content, categoryId)
+        quizRepository.existsByContentAndCategoryId(content, categoryId)
 
     fun quizDelete(quizId: Long) =
         quizRepository.existsById(quizId).let {

@@ -8,8 +8,6 @@ import com.example.oxquiz.global.common.BasicResponse
 import com.example.oxquiz.service.quiz.AnswerService
 import com.example.oxquiz.service.quiz.QuizService
 import jakarta.validation.Valid
-import org.springframework.http.HttpHeaders
-import org.springframework.http.MediaType
 import org.springframework.web.bind.annotation.*
 
 @RestController
@@ -58,12 +56,9 @@ class QuizGameController(
         )
 
     @GetMapping("/qrcode")
-    fun qrcodeGenerate() =
+    fun qrcodeGenerate()=
         BasicResponse.ok(
-            answerService.generateQrCode(),
-            HttpHeaders().apply {
-                contentType = MediaType.IMAGE_PNG
-            })
+            answerService.generateQrCode())
 
     @PostMapping("/answer/add/{qrcode}")
     fun addAnswer(@PathVariable("qrcode") qrcode: String,

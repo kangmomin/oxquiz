@@ -37,7 +37,7 @@ class Quiz(
      */
     @Column(
         name = "order_number",
-        nullable = false
+        nullable = true
     )
     var order: Long?,
 )
