@@ -6,6 +6,7 @@ import com.example.oxquiz.controller.response.BoardListResponse
 import com.example.oxquiz.global.common.BasicResponse
 import com.example.oxquiz.service.board.CategoryService
 import jakarta.validation.Valid
+import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 
 @RestController
@@ -14,8 +15,9 @@ class BoardGameController(
 ) {
 
     @PostMapping("/board")
-    fun createBoard(@RequestBody body: List<CreateBoard>) {
+    fun createBoard(@RequestBody body: List<CreateBoard>): ResponseEntity<BasicResponse.MsgResponse> {
         categoryService.createBoardCategories(body)
+        return BasicResponse.created("데이터를 업데이트하였습니다.")
     }
 
 

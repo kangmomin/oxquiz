@@ -73,8 +73,8 @@ class QuizGameController(
         BasicResponse.ok(answerService.answerList(code))
 
     @DeleteMapping("/admin/answer/delete/{answerId}")
-    fun deleteAnswer(@PathVariable("answerId") answerId: Long) =
-        BasicResponse.ok(
-            answerService.deleteAnswer(answerId).run {
-                BasicResponse.MsgResponse("답변을 삭제하였습니다.")})
+    fun deleteAnswer(@PathVariable("answerId") answerId: Long) {
+        answerService.deleteAnswer(answerId)
+        BasicResponse.ok(BasicResponse.MsgResponse("답변을 삭제하였습니다."))
+    }
 }
