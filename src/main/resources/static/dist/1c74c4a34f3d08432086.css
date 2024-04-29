@@ -1,0 +1,76 @@
+html {
+  font-size: 62.5%;
+  font-family: "Cafe24Ssurround";
+}
+
+.wrap {
+  width: 100%;
+  height: 100vh;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background-color: #0051b2;
+}
+
+.inner {
+  background-color: #fff;
+  width: 97%;
+  height: 94%;
+  border-radius: 60px;
+}
+
+.backBtn {
+  position: absolute;
+  left: 3%;
+  top: 5%;
+  width: 130px;
+  filter: drop-shadow(5px 4px 4px #e3e3e3b0);
+}
+
+.backGround {
+  position: absolute;
+  bottom: 3%;
+  right: 1.5%;
+  width: 1020px;
+}
+
+.innerWrap {
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.fa-gear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 8rem;
+  margin: 3.5%;
+}
+
+h1 {
+  margin: 0 auto;
+  width: 30%;
+  font-size: 17rem;
+}
+
+.mainBtn {
+  display: flex;
+  justify-content: center;
+}
+
+.contents {
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  box-shadow: 5px 5px 20px rgba(150, 150, 150, 0.2);
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30% 70px 0;
+  font-size: 10rem;
+}

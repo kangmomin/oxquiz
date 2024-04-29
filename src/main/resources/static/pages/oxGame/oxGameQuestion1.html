@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OX Quiz</title>
+
+    <link rel="stylesheet" href="/reset.css" />
+    <link rel="stylesheet" href="/index.css" />
+    <link rel="stylesheet" href="/css/oxGame.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="inner">
+        <img
+          src="/assets/icon/ox/backBtn.png"
+          alt="뒤로가기"
+          class="backBtn"
+          onclick="goBack()"
+        />
+        <img src="/assets/img/background.png" alt="배경" class="backGround" />
+        <div class="innerWrap">
+          <h4 class="question">
+            <div class="flexDiv">
+              <span>Q. </span>
+              <div id="question-content"></div>
+            </div>
+          </h4>
+          <div class="innerBtn">
+            <div class="selectBtn">
+              <a
+                href="./oxGameQuestion2.html"
+                class="boxLine boxLineO"
+                onclick="checkTrue()"
+              >
+                <img src="/assets/img/ox/o.png" alt="o" class="answer" />
+              </a>
+            </div>
+            <div class="selectBtn">
+              <a
+                href="./oxGameQuestion2.html"
+                class="boxLine"
+                onclick="checkFalse()"
+              >
+                <img src="/assets/img/ox/x.png" alt="x" class="answer" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/setting/oxSetting.js"></script>
+    <script src="/js/setting/oxSettingStorage.js"></script>
+    <script src="/js/setting/ApiProperty.js"></script>
+    <script src="/js/setting/adminApiProvider.js"></script>
+    <script src="/js/oxGame/question1.js"></script>
+  </body>
+</html>

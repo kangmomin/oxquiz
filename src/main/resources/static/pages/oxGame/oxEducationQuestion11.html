@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OX Quiz</title>
+
+    <link rel="stylesheet" href="/reset.css" />
+    <link rel="stylesheet" href="/index.css" />
+    <link rel="stylesheet" href="/css/oxGame.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="inner">
+        <img
+          src="/assets/icon/ox/backBtn.png"
+          alt="뒤로가기"
+          class="backBtn"
+          onclick="goBack()"
+        />
+        <img src="/assets/img/background.png" alt="배경" class="backGround" />
+        <div class="innerWrap">
+          <h4 class="question">
+            <div style="display: flex">
+              <span>Q. </span>
+              <div id="question-content"></div>
+            </div>
+          </h4>
+          <img id="qrman" src="" alt="qr" width="400" class="qrCode" />
+          <a
+            href="../canvasAnswer11.html"
+            class="oxStart"
+            onclick="handleOxStart(event)"
+            ><p>답변확인</p></a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/setting/oxSetting.js"></script>
+    <script src="/js/setting/oxSettingStorage.js"></script>
+    <script src="/js/setting/ApiProperty.js"></script>
+    <script src="/js/setting/adminApiProvider.js"></script>
+    <script src="/js/canvas/canvas.js"></script>
+    <script src="/js/qrcode/qrcode11.js"></script>
+    <script>
+      function handleOxStart(event) {
+        event.preventDefault();
+
+        const sound = new Audio("/assets/sound/click.mp3");
+        sound.play();
+
+        setTimeout(() => {
+          window.location.href = "../canvasAnswer11.html";
+        }, 700);
+      }
+
+      function goBack() {
+        window.history.back();
+      }
+    </script>
+  </body>
+</html>

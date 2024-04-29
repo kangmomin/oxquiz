@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Board Game</title>
+
+    <link rel="stylesheet" href="/reset.css" />
+    <link rel="stylesheet" href="/index.css" />
+    <link rel="stylesheet" href="/css/oxGame.css" />
+    <link rel="stylesheet" href="/css/boardGame.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="inner">
+        <img
+          src="/assets/icon/ox/backBtn.png"
+          alt="뒤로가기"
+          class="backBtn"
+          onclick="goBack()"
+        />
+        <img
+          src="/assets/img/background.png"
+          alt="배경"
+          class="backGround"
+          width="1500"
+        />
+        <div class="innerWrap">
+          <img
+            src="/assets/img/ox/pinkBg.png"
+            alt="포인트"
+            class="pinkPoint pinkPoint2"
+          />
+          <h3>3X3 게임</h3>
+          <div class="gameMove">
+            <div class="categorySelect">
+              <p class="categoryName2"></p>
+              <div class="categoryIndex">
+                <p>01</p>
+              </div>
+            </div>
+            <div class="categorySelect">
+              <p class="categoryName2 otherColor"></p>
+              <div class="categoryIndex otherColor">
+                <p>02</p>
+              </div>
+            </div>
+            <div class="categorySelect">
+              <p class="categoryName2"></p>
+              <div class="categoryIndex">
+                <p>03</p>
+              </div>
+            </div>
+            <div class="categorySelect">
+              <p class="categoryName2 otherColor"></p>
+              <div class="categoryIndex otherColor">
+                <p>04</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <img src="/assets/img/ox/student01.png" alt="학생" class="bottomImg" />
+      </div>
+    </div>
+
+    <script src="/js/setting/ApiProperty.js"></script>
+    <script src="/js/setting/adminApiProvider.js"></script>
+    <script src="/js/boardGame/category.js"></script>
+  </body>
+</html>

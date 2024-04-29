@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OX Quiz</title>
+
+    <link rel="stylesheet" href="/reset.css" />
+    <link rel="stylesheet" href="/index.css" />
+    <link rel="stylesheet" href="/css/oxGame.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="inner">
+        <img
+          src="/assets/icon/ox/backBtn.png"
+          alt="뒤로가기"
+          class="backBtn"
+          onclick="goBack()"
+        />
+        <img src="/assets/img/background.png" alt="배경" class="backGround" />
+        <div class="innerWrap">
+          <p class="mainText mainTopText"><span>OX</span> 퀴즈</p>
+          <h2 class="changeText"><span></span>사춘기<span></span></h2>
+          <a
+            href="./oxEducationQuestion1.html"
+            class="oxStart"
+            onclick="handleOxStart(event)"
+            ><p>시작하기</p></a
+          >
+        </div>
+        <div class="bottomImages">
+          <img
+            src="/assets/img/ox/student02.png"
+            alt="학생"
+            width="400"
+            class="bottomImg2"
+          />
+          <img
+            src="/assets/img/ox/student03.png"
+            alt="학생"
+            width="400"
+            class="bottomImg2"
+          />
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/setting/oxSetting.js"></script>
+    <script src="/js/setting/oxSettingStorage.js"></script>
+    <script src="/js/setting/ApiProperty.js"></script>
+    <script src="/js/setting/adminApiProvider.js"></script>
+    <script src="/js/oxGame/category.js"></script>
+    <script>
+      function handleOxStart(event) {
+        event.preventDefault();
+
+        const sound = new Audio("/assets/sound/start.mp3");
+        sound.play();
+
+        setTimeout(() => {
+          window.location.href = "./oxEducationQuestion1.html";
+        }, 700);
+      }
+
+      function goBack() {
+        window.history.back();
+      }
+    </script>
+  </body>
+</html>

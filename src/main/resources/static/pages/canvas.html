@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>캔버스</title>
+
+    <link rel="stylesheet" href="/reset.css" />
+    <link rel="stylesheet" href="/index.css" />
+    <link rel="stylesheet" href="/css/canvas.css" />
+
+    <script
+      src="https://kit.fontawesome.com/b64b541721.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="canvasTop">
+        <canvas id="drawingCanvas" width="300" height="300"></canvas>
+      </div>
+      <div class="canvasBottom">
+        <div class="canvasTool">
+          <button><i class="fa-solid fa-paintbrush"></i> 브러쉬</button>
+          <button onclick="setEraser()">
+            <i class="fa-solid fa-eraser"></i> 지우개
+          </button>
+          <button onclick="clearCanvas()">
+            <i class="fa-regular fa-square"></i> 모두 지우기
+          </button>
+        </div>
+        <div id="color-buttons">
+          <div
+            class="color-button"
+            style="background-color: red"
+            onclick="setColor('red')"
+          ></div>
+          <div
+            class="color-button"
+            style="background-color: rgb(255, 128, 0)"
+            onclick="setColor('rgb(255, 128, 0)')"
+          ></div>
+          <div
+            class="color-button"
+            style="background-color: rgb(255, 204, 0)"
+            onclick="setColor('rgb(255, 204, 0)')"
+          ></div>
+          <div
+            class="color-button"
+            style="background-color: green"
+            onclick="setColor('green')"
+          ></div>
+          <div
+            class="color-button"
+            style="background-color: blue"
+            onclick="setColor('blue')"
+          ></div>
+          <div
+            class="color-button"
+            style="background-color: purple"
+            onclick="setColor('purple')"
+          ></div>
+          <div
+            class="color-button"
+            style="background-color: rgb(255, 0, 174)"
+            onclick="setColor('rgb(255, 0, 174)')"
+          ></div>
+          <div
+            class="color-button"
+            style="background-color: black"
+            onclick="setColor('black')"
+            class="active"
+          ></div>
+        </div>
+        <button class="send" onclick="sendImageData()">답변제출</button>
+      </div>
+    </div>
+
+    <script src="/js/setting/ApiProperty.js"></script>
+    <script src="/js/setting/adminApiProvider.js"></script>
+    <script src="/js/canvas/canvas.js"></script>
+  </body>
+</html>

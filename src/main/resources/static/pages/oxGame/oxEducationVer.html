@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OX Quiz</title>
+
+    <link rel="stylesheet" href="/reset.css" />
+    <link rel="stylesheet" href="/index.css" />
+    <link rel="stylesheet" href="/css/oxGame.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="inner">
+        <img
+          src="/assets/icon/ox/backBtn.png"
+          alt="뒤로가기"
+          class="backBtn"
+          onclick="goBack()"
+        />
+        <img
+          src="/assets/img/background.png"
+          alt="배경"
+          class="backGround"
+          width="1500"
+        />
+        <div class="innerWrap">
+          <p class="answerTitle">게임 방법</p>
+          <div class="answerInner">
+            <div class="gameWay">
+              <p>퀴즈를 진행할<br />카테고리를 선택해요.</p>
+              <img src="/assets/img/ox/step01.png" alt="1단계" width="520" />
+              <span>01</span>
+            </div>
+            <span class="triangle"></span>
+            <div class="gameWay">
+              <p>휴대폰 카메라로<br />QR코드를 스캔해요.</p>
+              <img src="/assets/img/ox/step02.png" alt="2단계" width="200" />
+              <span>02</span>
+            </div>
+            <span class="triangle2"></span>
+            <div class="gameWay">
+              <p>캔버스 화면에 정답을<br />그리고 제출해요.</p>
+              <img src="/assets/img/ox/step03.png" alt="3단계" width="200" />
+              <span>03</span>
+            </div>
+            <a href="./oxEducationCategory.html" class="startSound"
+              ><img src="/assets/img/ox/bubble2.png" alt="시작하기"
+            /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/oxGame/category.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var startSound = document.querySelector(".startSound");
+
+        startSound.addEventListener("click", function (event) {
+          event.preventDefault();
+
+          var audio = new Audio("/assets/sound/start.mp3");
+          audio.play();
+
+          setTimeout(function () {
+            window.location.href = "./oxEducationCategory.html";
+          }, 700);
+        });
+      });
+    </script>
+  </body>
+</html>

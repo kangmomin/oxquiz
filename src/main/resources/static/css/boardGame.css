@@ -1,0 +1,276 @@
+.pinkPoint2 {
+  width: 640px !important;
+  left: 35% !important;
+  top: -40px !important;
+}
+
+.timeSelect {
+  display: flex;
+  justify-content: center;
+}
+
+.timeSelect > div {
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background-color: #fff;
+  box-shadow: 0px 5px 20px rgba(150, 150, 150, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 100px;
+  cursor: pointer;
+}
+
+.timeSelect > div > h2 {
+  font-size: 8rem;
+  width: 340px;
+  height: 340px;
+  border: 7px solid #0051b2;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.startBoard {
+  position: absolute;
+  width: 450px;
+  top: 40%;
+  right: 15%;
+}
+
+.timeSelect > div.clicked {
+  background-color: #0051b2;
+}
+
+.timeSelect > div.clicked > h2 {
+  border: 7px solid #fff;
+  color: #fff;
+}
+
+.wordList h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+#grid {
+  margin: 85px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 270px);
+  gap: 30px;
+  background-color: #fff;
+  box-shadow: 0px 5px 20px rgba(150, 150, 150, 0.4);
+  width: 880px;
+  padding: 40px;
+  justify-content: space-between;
+  border-radius: 20px;
+}
+
+.card {
+  width: 270px;
+  height: 270px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #4b4b4b;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 20px;
+  color: #fff;
+  font-size: 6rem;
+  line-height: 7rem;
+}
+
+.card.flipped {
+  background-color: #fff;
+  border: 6px solid #ff364e;
+  color: #333333;
+  box-sizing: border-box;
+  font-size: 5rem;
+}
+
+.timeOut {
+  font-size: 15rem;
+}
+
+.boom > img {
+  position: absolute;
+  top: 45%;
+  right: 20%;
+}
+
+.timeOut {
+  position: absolute;
+  top: 61%;
+  right: 23.9%;
+  font-size: 8rem;
+  color: #fff;
+}
+
+.bottomImg08 {
+  position: absolute;
+  bottom: 60px;
+  left: 48.7%;
+  transform: translateX(-50%);
+}
+
+/* 모달 */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 20% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 20%;
+  text-align: center;
+  border-radius: 50px;
+}
+
+.modal-content p {
+  font-size: 6rem;
+  margin: 100px 0;
+}
+
+.modal-content button {
+  font-size: 5rem;
+  background-color: #0051b2;
+  color: #fff;
+  border: none;
+  padding: 20px 50px 15px;
+  font-family: "Cafe24Ssurround";
+  margin-bottom: 50px;
+  border-radius: 50px;
+}
+
+/* 게임 진행 */
+.wordList {
+  display: flex;
+  justify-content: center;
+  height: 200px;
+  align-items: center;
+}
+
+.wordList h3 {
+  font-size: 6rem;
+  width: 400px;
+  height: 110px;
+  border: 10px solid #fff;
+  background-color: #ff364e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 70px;
+  color: #fff;
+  padding-top: 8px;
+  margin: 0 100px;
+  box-shadow: 0px 5px 20px rgba(150, 150, 150, 0.4);
+}
+
+.colorBlue {
+  background-color: #0051b2 !important;
+}
+
+.innerWrap .answerTitle {
+  font-size: 15rem;
+  margin: 50px 0;
+}
+
+.smaileBox .smile {
+  position: absolute;
+  top: -7%;
+  left: 36%;
+  z-index: -1;
+}
+
+.answerBox {
+  display: flex;
+  flex-wrap: wrap;
+  width: 1160px;
+  margin: 100px auto 0;
+}
+
+.answerBox p {
+  font-size: 9rem;
+  flex: 1 38%;
+  height: 460px;
+  border: 10px solid #0051b2;
+  box-sizing: border-box;
+  margin: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  box-shadow: 0px 5px 20px rgba(150, 150, 150, 0.4);
+}
+
+.replay,
+.homeGo {
+  position: absolute;
+  cursor: pointer;
+}
+
+.replay {
+  left: 20%;
+  top: 30%;
+}
+
+.homeGo {
+  right: 20%;
+  top: 50%;
+}
+
+.bottomImg3 {
+  position: absolute;
+  left: 2%;
+  bottom: -332px;
+}
+
+.categoryName2 {
+  font-size: 10rem;
+  width: 500px;
+  height: 500px;
+  background-color: #ff364e;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  border: 30px solid #fff;
+  box-shadow: 5px 5px 30px rgba(48, 48, 48, 0.3);
+  line-height: 15rem;
+}
+
+.otherColor {
+  background-color: #0051b2;
+}
+
+.changeText2 {
+  font-size: 14rem;
+  margin-bottom: 200px;
+}
+
+.changeText2::after,
+.changeText2::before {
+  content: "";
+  display: inline-block;
+  width: 35px;
+  height: 35px;
+  vertical-align: middle;
+  background: #ff364e;
+  border-radius: 50%;
+  margin: 0 40px;
+}

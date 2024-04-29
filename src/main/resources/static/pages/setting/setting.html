@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>관리자 페이지</title>
+
+    <link rel="stylesheet" href="/reset.css" />
+    <link rel="stylesheet" href="/css/setting.css" />
+
+    <script
+      src="https://kit.fontawesome.com/b64b541721.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>관리자 페이지</h1>
+      <div class="tabContainer">
+        <button
+          class="mainTab"
+          onclick="openMainTab('oxQuiz')"
+          data-tab="oxQuiz"
+        >
+          OX 퀴즈
+        </button>
+        <button
+          class="mainTab"
+          onclick="openMainTab('3x3Game')"
+          data-tab="3x3Game"
+        >
+          3x3 게임
+        </button>
+
+        <div id="oxQuiz" class="tab">
+          <div class="oxBox category">
+            <h2><i class="fa-solid fa-circle"></i> 카테고리</h2>
+            <div>
+              <div>
+                <label>
+                  <input type="hidden" class="categoryId" />
+                  <input type="text" class="category" placeholder="카테고리" />
+                </label>
+                <label>
+                  <input type="hidden" class="categoryId" />
+                  <input type="text" class="category" placeholder="카테고리" />
+                </label>
+                <label>
+                  <input type="hidden" class="categoryId" />
+                  <input type="text" class="category" placeholder="카테고리" />
+                </label>
+                <label>
+                  <input type="hidden" class="categoryId" />
+                  <input type="text" class="category" placeholder="카테고리" />
+                </label>
+              </div>
+              <div>
+                <button class="btn" onclick="saveToLocalStorage()">저장</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="oxBox question">
+            <h2><i class="fas fa-circle"></i> 질문 추가</h2>
+            <div>
+              <select id="categorySelect"></select>
+              <div>
+                <input
+                  type="text"
+                  id="question"
+                  placeholder="질문을 입력하세요"
+                />
+                <input
+                  type="text"
+                  id="answer"
+                  placeholder="정답을 입력하세요"
+                />
+              </div>
+            </div>
+            <div>
+              <button class="btn" onclick="saveQuestion()">저장</button>
+            </div>
+          </div>
+
+          <div class="oxBox listEdu">
+            <h2><i class="fa-solid fa-circle"></i> 수업용 리스트</h2>
+            <div>
+              <!-- <div>
+                <label for="questionCount">질문 출력 갯수 :</label>
+                <input type="text" id="questionCount" />
+              </div> -->
+              <div>
+                <label for="answerCount">답변 출력 갯수 :</label>
+                <select id="answerCount">
+                  <option value="5">5</option>
+                  <option value="10">10</option>
+                  <option value="15">15</option>
+                  <option value="20">20</option>
+                  <option value="30">30</option>
+                </select>
+              </div>
+            </div>
+            <div><button class="btn" id="saveEduSettings">저장</button></div>
+          </div>
+
+          <div class="oxBox listGame">
+            <h2><i class="fa-solid fa-circle"></i> 게임용 리스트</h2>
+            <div id="inputFields">
+              <div>
+                <label id="category-1-label" for="adolescence"
+                  >Category 1</label
+                >
+                <input type="text" id="categoryName1-1" />
+                <input type="text" id="categoryName1-2" />
+                <input type="text" id="categoryName1-3" />
+                <input type="text" id="categoryName1-4" />
+                <input type="text" id="categoryName1-5" />
+              </div>
+
+              <div>
+                <label id="category-2-label" for="contraception"
+                  >Category 2</label
+                >
+                <input type="text" id="categoryName2-1" />
+                <input type="text" id="categoryName2-2" />
+                <input type="text" id="categoryName2-3" />
+                <input type="text" id="categoryName2-4" />
+                <input type="text" id="categoryName2-5" />
+              </div>
+
+              <div>
+                <label id="category-3-label">Category 3</label>
+                <input type="text" id="categoryName3-1" />
+                <input type="text" id="categoryName3-2" />
+                <input type="text" id="categoryName3-3" />
+                <input type="text" id="categoryName3-4" />
+                <input type="text" id="categoryName3-5" />
+              </div>
+
+              <div>
+                <label id="category-4-label" for="sensitivity"
+                  >Category 4</label
+                >
+                <input type="text" id="categoryName4-1" />
+                <input type="text" id="categoryName4-2" />
+                <input type="text" id="categoryName4-3" />
+                <input type="text" id="categoryName4-4" />
+                <input type="text" id="categoryName4-5" />
+              </div>
+            </div>
+            <div><button id="saveButton" class="btn">저장</button></div>
+          </div>
+
+          <div class="oxBox oxList">
+            <h2><i class="fa-solid fa-circle"></i> 질문 리스트</h2>
+            <div id="tabs">
+              <button class="tablink" onclick="openTab(event, 'adolescence')">
+                사춘기
+              </button>
+              <button class="tablink" onclick="openTab(event, 'contraception')">
+                피임
+              </button>
+              <button
+                class="tablink"
+                onclick="openTab(event, 'sexualViolence')"
+              >
+                성폭력
+              </button>
+              <button class="tablink" onclick="openTab(event, 'sensitivity')">
+                성인지 감수성
+              </button>
+            </div>
+
+            <div id="adolescence" class="tabcontent">
+              <div class="itemContainer" id="adolescenceItems">
+                <div class="container">
+                  <ul id="adolescenceList">
+                    <li draggable="true"></li>
+                  </ul>
+                </div>
+                <div class="tabBtn" onclick='saveQuizOrder("adolescenceList")'>
+                  <button class="btn">저장</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="contraception" class="tabcontent">
+              <div class="itemContainer" id="contraceptionItems">
+                <div class="container">
+                  <ul id="contraceptionList">
+                    <li draggable="true"></li>
+                  </ul>
+                </div>
+                <div
+                  class="tabBtn"
+                  onclick='saveQuizOrder("contraceptionList")'
+                >
+                  <button class="btn">저장</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="sexualViolence" class="tabcontent">
+              <div class="itemContainer" id="sexualViolenceItems">
+                <div class="container">
+                  <ul id="sexualViolenceList">
+                    <li draggable="true"></li>
+                  </ul>
+                </div>
+                <div
+                  class="tabBtn"
+                  onclick='saveQuizOrder("sexualViolenceList")'
+                >
+                  <button class="btn">저장</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="sensitivity" class="tabcontent">
+              <div class="itemContainer" id="sensitivityItems">
+                <div class="container">
+                  <ul id="sensitivityList">
+                    <li draggable="true"></li>
+                  </ul>
+                </div>
+                <div class="tabBtn" onclick='saveQuizOrder("sensitivityList")'>
+                  <button class="btn">저장</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="3x3Game" class="tab">
+          <div class="oxBox">
+            <h2><i class="fa-solid fa-circle"></i> 카테고리, 키워드 입력</h2>
+            <div class="board3x3">
+              <div class="gameCategory">
+                <input
+                  type="text"
+                  placeholder="카테고리"
+                  id="firstType"
+                  class="gameCategoryName"
+                />
+                <input
+                  type="text"
+                  placeholder="키워드"
+                  id="firstType1"
+                  class="gameCategoryKeyword"
+                />
+                <input
+                  type="text"
+                  placeholder="키워드"
+                  id="firstType2"
+                  class="gameCategoryKeyword"
+                />
+                <input
+                  type="text"
+                  placeholder="키워드"
+                  id="firstType3"
+                  class="gameCategoryKeyword"
+                />
+                <input
+                  type="text"
+                  placeholder="키워드"
+                  id="firstType4"
+                  class="gameCategoryKeyword"
+                />
+              </div>
+              <div class="gameCategory">
+                <input
+                  type="text"
+                  placeholder="카테고리"
+                  id="secondType"
+                  class="gameCategoryName"
+                />
+                <input
+                  type="text"
+                  placeholder="키워드"
+                  id="secondType1"
+                  class="gameCategoryKeyword"
+                />
+                <input
+                  type="text"
+                  placeholder="키워드"
+                  id="secondType2"
+                  class="gameCategoryKeyword"
+                />
+                <input
+                  type="text"
+                  placeholder="키워드"
+                  id="secondType3"
+                  class="gameCategoryKeyword"
+                />
+                <input
+                  type="text"
+                  placeholder="키워드"
+                  id="secondType4"
+                  class="gameCategoryKeyword"
+                />
+              </div>
+              <div class="gameCategory">
+                <input
+                  type="text"
+                  placeholder="카테고리"
+                  id="thirdType"
+                  class="gameCategoryName"
+                />
+                <input
+                  type="text"
+                  placeholder="키워드"
+                  id="thirdType1"
+                  class="gameCategoryKeyword"
+                />
+                <input
+                  type="text"
+                  placeholder="키워드"
+                  id="thirdType2"
+                  class="gameCategoryKeyword"
+                />
+                <input
+                  type="text"
+                  placeholder="키워드"
+                  id="thirdType3"
+                  class="gameCategoryKeyword"
+                />
+                <input
+                  type="text"
+                  placeholder="키워드"
+                  id="thirdType4"
+                  class="gameCategoryKeyword"
+                />
+              </div>
+              <div class="gameCategory">
+                <input
+                  type="text"
+                  placeholder="카테고리"
+                  id="fourthType"
+                  class="gameCategoryName"
+                />
+                <input
+                  type="text"
+                  placeholder="키워드"
+                  id="fourthType1"
+                  class="gameCategoryKeyword"
+                />
+                <input
+                  type="text"
+                  placeholder="키워드"
+                  id="fourthType2"
+                  class="gameCategoryKeyword"
+                />
+                <input
+                  type="text"
+                  placeholder="키워드"
+                  id="fourthType3"
+                  class="gameCategoryKeyword"
+                />
+                <input
+                  type="text"
+                  placeholder="키워드"
+                  id="fourthType4"
+                  class="gameCategoryKeyword"
+                />
+              </div>
+              <div>
+                <button class="btn" onclick="saveGameData()">저장</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/setting/oxSetting.js"></script>
+    <script src="/js/setting/oxSettingStorage.js"></script>
+    <script src="/js/setting/ApiProperty.js"></script>
+    <script src="/js/setting/adminApiProvider.js"></script>
+  </body>
+</html>

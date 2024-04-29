@@ -1,0 +1,470 @@
+.flexDiv {
+  display: flex;
+}
+
+.sound {
+  position: absolute;
+  top: 6%;
+  right: 3.3%;
+}
+
+.soundOff {
+  position: absolute;
+  top: 6%;
+  right: 3.3%;
+  display: none;
+}
+
+.innerWrap {
+  top: 25%;
+  transform: translateY(-25%);
+}
+
+.subText {
+  margin: 0 auto;
+  width: 21%;
+  font-size: 8rem;
+  position: relative;
+  background-color: #0051b2;
+  color: #fff;
+  padding: 17px 40px 13px;
+  border-radius: 150px;
+}
+
+.subText::after,
+.subText::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  background: #fff;
+  border-radius: 50%;
+  margin: 0 15px;
+}
+
+.mainText {
+  font-size: 25rem;
+  margin: 100px 0px 120px;
+  color: #ff364e;
+  letter-spacing: 10px;
+  font-style: italic;
+  text-shadow: calc(13px * 1) 0 0 #000,
+    calc(13px * 0.9239) calc(13px * 0.3827) 0 #000,
+    calc(13px * 0.7071) calc(13px * 0.7071) 0 #000,
+    calc(13px * 0.3827) calc(13px * 0.9239) 0 #000, 0 calc(13px * 1) 0 #000,
+    calc(13px * -0.3827) calc(13px * 0.9239) 0 #000,
+    calc(13px * -0.7071) calc(13px * 0.7071) 0 #000,
+    calc(13px * -0.9239) calc(13px * 0.3827) 0 #000, calc(13px * -1) 0 0 #000,
+    calc(13px * -0.9239) calc(13px * -0.3827) 0 #000,
+    calc(13px * -0.7071) calc(13px * -0.7071) 0 #000,
+    calc(13px * -0.3827) calc(13px * -0.9239) 0 #000, 0 calc(13px * -1) 0 #000,
+    calc(13px * 0.3827) calc(13px * -0.9239) 0 #000,
+    calc(13px * 0.7071) calc(13px * -0.7071) 0 #000,
+    calc(13px * 0.9239) calc(13px * -0.3827) 0 #000;
+}
+
+.mainText span {
+  color: #fff;
+}
+
+.innerBtn {
+  display: flex;
+  justify-content: center;
+}
+
+.selectBtn {
+  width: 680px;
+  height: 680px;
+  background-color: #fff;
+  box-shadow: 5px 5px 30px rgba(115, 115, 115, 0.3);
+  border-radius: 20px;
+  margin: 0 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.selectBtna {
+  width: 680px;
+  height: 680px;
+  background-color: #fff;
+  box-shadow: 5px 5px 30px rgba(115, 115, 115, 0.3);
+  border-radius: 20px;
+  margin: 0 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.selectBtn:active {
+  transform: scale(0.8);
+}
+
+.boxLine {
+  width: 600px;
+  height: 600px;
+  border: 12px solid #ff364e;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.boxLine > h3 {
+  font-size: 9rem;
+  margin-top: 8rem;
+}
+
+/* 카테고리 페이지 */
+
+.innerWrap .pinkPoint {
+  position: absolute;
+  z-index: -10;
+  top: -58px;
+  left: 33.5%;
+  width: 800px;
+}
+
+.innerWrap > h3 {
+  font-size: 20rem;
+}
+
+.gameMove {
+  display: flex;
+  justify-content: space-between;
+  width: 75%;
+  margin: 220px auto 0;
+}
+
+.categorySelect {
+  position: relative;
+  cursor: pointer;
+}
+
+.categoryName {
+  font-size: 8rem;
+  width: 500px;
+  height: 500px;
+  background-color: #ff364e;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  border: 30px solid #fff;
+  box-shadow: 5px 5px 30px rgba(48, 48, 48, 0.3);
+  line-height: 15rem;
+}
+
+.otherColor {
+  background-color: #0051b2;
+}
+
+.categoryIndex p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7rem;
+  width: 140px;
+  height: 140px;
+  background-color: #ff364e;
+  border-radius: 50%;
+  color: #fff;
+  border: 17px solid #fff;
+  box-shadow: 5px 5px 30px rgba(48, 48, 48, 0.3);
+  position: absolute;
+  top: 0;
+}
+
+.otherColor p {
+  background-color: #0051b2;
+}
+
+.bottomImg {
+  position: absolute;
+  bottom: 0;
+  margin: 0 0 60px 100px;
+  left: 1.5%;
+}
+
+.mainTopText {
+  margin: 50px 0 120px;
+}
+
+.changeText {
+  font-size: 14rem;
+  margin-bottom: 200px;
+}
+
+.changeText::after,
+.changeText::before {
+  content: "";
+  display: inline-block;
+  width: 35px;
+  height: 35px;
+  vertical-align: middle;
+  background: #ff364e;
+  border-radius: 50%;
+  margin: 0 40px;
+}
+
+.oxStart {
+  font-size: 8rem;
+  padding: 45px 140px;
+  background-color: #0051b2;
+  border: 18px solid #fff;
+  border-radius: 120px;
+  box-shadow: 5px 5px 30px rgba(125, 125, 125, 0.3);
+  display: flex;
+  width: 320px;
+  margin: 0 auto;
+}
+
+.oxStart p {
+  color: #fff;
+}
+
+.bottomImages {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+  bottom: -228px;
+  z-index: 1;
+}
+
+.bottomImg2 {
+  padding: 0 100px;
+}
+
+/* 퀴즈 시작 */
+
+.question {
+  margin: 0 auto 50px;
+  width: 60%;
+  font-size: 11rem;
+  line-height: 13rem;
+  height: 367px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  text-align: left;
+}
+
+.question span {
+  color: #ff364e;
+}
+
+.boxLineO {
+  border: 12px solid #0051b2;
+}
+
+.answer {
+  width: 220px;
+  filter: drop-shadow(10px 6px 6px #c3c3c3);
+}
+
+/* 퀴즈 끝 */
+
+.innerWrap .answerTitle {
+  font-size: 15rem;
+}
+
+.answerContent {
+  display: flex;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+}
+
+.answerContent > img {
+  margin: 170px 170px 0 0;
+}
+
+.rightAnswer {
+  position: absolute;
+  z-index: 99;
+  top: 30%;
+  left: 28%;
+}
+
+.rightAnswer > img {
+  position: absolute;
+}
+
+.bottomImg3 {
+  position: absolute;
+  left: 2%;
+  bottom: -560px;
+}
+
+/* 정답확인 */
+.answerInner {
+  display: flex;
+  justify-content: center;
+  margin-top: 100px;
+  align-items: center;
+  width: 600px;
+}
+
+.aaa {
+  display: flex;
+  align-items: center;
+  margin: 0 auto;
+}
+
+.answerLeft > div {
+  display: flex;
+  justify-content: space-between;
+  width: 1600px;
+  height: 140px;
+  box-shadow: 5px 5px 30px rgba(125, 125, 125, 0.3);
+  background-color: #fff;
+  padding: 20px 40px;
+  align-items: center;
+  border-radius: 20px;
+  margin: 40px 0;
+}
+
+.answerRight {
+  position: absolute;
+  box-shadow: none !important;
+  display: flex !important;
+  flex-direction: column;
+  right: 0;
+  top: 300px;
+  background-color: transparent !important;
+}
+
+.answerLeft > div > p {
+  font-size: 5rem;
+  width: 1480px;
+  word-break: keep-all;
+  text-align: left;
+  line-height: 6rem;
+}
+
+.answerLeft > div > img {
+  width: 100px;
+  filter: drop-shadow(10px 6px 6px #c3c3c3);
+}
+
+.answerRight > a {
+  width: 280px;
+  height: 280px;
+  padding: 120px 18px;
+  background-color: #ff364e;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  border: 20px solid #fff;
+  box-shadow: 5px 5px 30px rgba(125, 125, 125, 0.3);
+  margin: 80px 0 80px 150px;
+}
+
+.answerRight > a p {
+  margin: 0 auto;
+  font-size: 6rem;
+  color: #fff;
+}
+
+/* 교육용 게임방법 */
+.answerInner {
+  width: 80%;
+  margin: 170px auto 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.answerInner > .gameWay {
+  width: 600px;
+  height: 820px;
+  background-color: #fff;
+  border: 10px solid #0051b2;
+  box-shadow: 5px 5px 30px rgba(125, 125, 125, 0.3);
+  border-radius: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.triangle {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  background-color: #0051b2;
+  border-radius: 15px;
+  transform: rotate(45deg);
+  left: 24.2%;
+  z-index: -10;
+}
+
+.triangle2 {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  background-color: #0051b2;
+  border-radius: 15px;
+  transform: rotate(45deg);
+  left: 45.6%;
+  z-index: -10;
+}
+
+.answerInner > div > p {
+  font-size: 5rem;
+  margin: 120px 0;
+}
+
+.answerInner > div > span {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  background-color: #0051b2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7rem;
+  color: #fff;
+  top: -8%;
+  left: -8%;
+}
+
+.qrCode {
+  margin: 0 0 130px;
+}
+
+/* 정답 이미지 리스트 */
+#imageList {
+  margin-top: 150px;
+  padding: 0 400px;
+}
+
+#imageList img {
+  border: 2px solid #b8b8b8;
+  border-radius: 20px;
+  margin: 20px;
+  width: 310px;
+}
+
+.checkBtn,
+.nextBtn {
+  position: absolute;
+  font-size: 7rem;
+  right: 8%;
+  top: 5.6%;
+  width: 340px;
+  height: 120px;
+  background-color: #ff364e;
+  border-radius: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}

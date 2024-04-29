@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OX Quiz</title>
+
+    <link rel="stylesheet" href="/reset.css" />
+    <link rel="stylesheet" href="/index.css" />
+    <link rel="stylesheet" href="/css/oxGame.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="inner">
+        <img
+          src="/assets/icon/ox/backBtn.png"
+          alt="뒤로가기"
+          class="backBtn"
+          onclick="goBack()"
+        />
+        <a href="/pages/oxGame/oxEducationQuestion12.html"
+          ><p class="nextBtn">다음</p></a
+        >
+        <!-- <a href="/pages/oxGame/oxGame.html"><p class="checkBtn">홈으로</p></a> -->
+        <img src="/assets/img/background.png" alt="배경" class="backGround" />
+        <div class="innerWrap">
+          <h4 class="question">
+            <div style="display: flex">
+              <span>Q. </span>
+              <div id="question-content"></div>
+            </div>
+          </h4>
+          <div class="innerBtn">
+            <div class="selectBtn">
+              <a
+                id="imgA"
+                href="./oxGameQuestion2.html"
+                class="boxLine boxLineO"
+              >
+                <!-- <img src="/assets/img/ox/o.png" alt="o" class="answer" /> -->
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function goBack() {
+        window.history.back();
+      }
+
+      window.addEventListener("DOMContentLoaded", (event) => {
+        var audio = new Audio("/assets/sound/success.mp3");
+        audio.play();
+      });
+    </script>
+    <script src="/js/setting/ApiProperty.js"></script>
+    <script src="/js/setting/adminApiProvider.js"></script>
+    <script src="/js/canvas/canvasCheck11.js"></script>
+  </body>
+</html>

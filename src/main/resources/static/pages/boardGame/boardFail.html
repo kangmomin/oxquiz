@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Board Game</title>
+
+    <link rel="stylesheet" href="/reset.css" />
+    <link rel="stylesheet" href="/index.css" />
+    <link rel="stylesheet" href="/css/oxGame.css" />
+    <link rel="stylesheet" href="/css/boardGame.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="inner">
+        <img
+          src="/assets/icon/ox/backBtn.png"
+          alt="뒤로가기"
+          class="backBtn"
+          onclick="goBack()"
+        />
+        <img src="/assets/img/background.png" alt="배경" class="backGround" />
+        <div class="innerWrap">
+          <div class="smaileBox">
+            <img
+              src="/assets/img/ox/sad.png"
+              alt="웃음"
+              class="smile"
+              width="200"
+            />
+            <p class="answerTitle">아쉽네요..</p>
+          </div>
+          <img
+            src="/assets/img/ox/replay.png"
+            alt="다시하기"
+            class="replay"
+            onclick="goToBoardGameVer()"
+          />
+          <div class="answerBox"></div>
+          <img
+            src="/assets/img/ox/home.png"
+            alt="홈으로"
+            class="homeGo"
+            onclick="goToBoardGame()"
+          />
+
+          <img
+            src="/assets/img/ox/student04.png"
+            alt="학생"
+            class="bottomImg3"
+          />
+        </div>
+      </div>
+    </div>
+    <script src="/js/setting/ApiProperty.js"></script>
+    <script src="/js/setting/adminApiProvider.js"></script>
+    <script src="/js/boardGame/time.js"></script>
+    <script>
+      function goBack() {
+        window.history.back();
+      }
+
+      window.addEventListener("load", function () {
+        const sound = new Audio("/assets/sound/failed.mp3");
+        sound.play();
+      });
+    </script>
+  </body>
+</html>

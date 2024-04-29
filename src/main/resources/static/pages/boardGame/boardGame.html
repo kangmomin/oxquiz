@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Board Game</title>
+
+    <link rel="stylesheet" href="/reset.css" />
+    <link rel="stylesheet" href="/index.css" />
+    <link rel="stylesheet" href="/css/oxGame.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="inner">
+        <img
+          src="/assets/icon/ox/backBtn.png"
+          alt="뒤로가기"
+          class="backBtn"
+          onclick="goBack()"
+        />
+        <img
+          src="/assets/img/background.png"
+          alt="배경"
+          class="backGround"
+          width="1500"
+        />
+        <div class="innerWrap">
+          <h2 class="subText"><span></span>같은 단어를 찾아라!<span></span></h2>
+          <p class="mainText"><span>3X3</span> 게임</p>
+          <div class="innerBtn">
+            <div class="selectBtna">
+              <a href="./boardGameVer.html" class="boxLine">
+                <img src="/assets/img/ox/game.png" alt="게임용" height="160" />
+                <h3>게임용</h3>
+              </a>
+            </div>
+            <div class="selectBtna">
+              <a href="./boardEducationVer.html" class="boxLine">
+                <img
+                  src="/assets/img/ox/education.png"
+                  alt="교육용"
+                  height="160"
+                />
+                <h3>교육용</h3>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/oxGame/sound.js"></script>
+  </body>
+</html>
