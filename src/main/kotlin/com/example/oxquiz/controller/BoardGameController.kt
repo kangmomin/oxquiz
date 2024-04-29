@@ -3,6 +3,7 @@ package com.example.oxquiz.controller
 import com.example.oxquiz.controller.request.board.CreateBoard
 import com.example.oxquiz.controller.request.board.StoreBoardRequest
 import com.example.oxquiz.controller.response.BoardListResponse
+import com.example.oxquiz.controller.response.CategoryWithKeywordResponse
 import com.example.oxquiz.global.common.BasicResponse
 import com.example.oxquiz.service.board.CategoryService
 import jakarta.validation.Valid
@@ -24,7 +25,16 @@ class BoardGameController(
     @GetMapping("/board/{category}")
     fun boardByCategory(@PathVariable category: String) =
         categoryService.rowByCategory(category).let {
-            BasicResponse.ok(it)
+            val categoryWithKeywordResponse = CategoryWithKeywordResponse(
+                categoryId = it.id!!,
+                category = it.category!!,
+                type = it.type!!,
+                keywords = it.keywords!!.map { keyword ->
+                    CategoryWithKeywordResponse.Companion.KeywordResponse(keyword.id!!, keyword.content!!)
+                },
+                order = it.order!!
+            )
+            BasicResponse.ok(categoryWithKeywordResponse)
         }
 
     @GetMapping("/board/list")
@@ -43,8 +53,8 @@ class BoardGameController(
     @PatchMapping("/board/update")
     fun addBoardGame(
         @RequestBody @Valid storeBoardRequests: List<StoreBoardRequest>
-    ) {
+    ): ResponseEntity<BasicResponse.MsgResponse> {
         categoryService.updateRow(storeBoardRequests)
-        BasicResponse.ok("업데이트를 완료했습니다.")
+        return BasicResponse.ok("업데이트를 완료했습니다.")
     }
 }
