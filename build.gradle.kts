@@ -23,21 +23,22 @@ repositories {
 }
 
 dependencies {
-	implementation("org.springframework.boot:spring-boot-starter-data-jpa:3.2.1")
-	implementation("org.springframework.boot:spring-boot-starter-web:3.2.1")
-	implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.16.1")
+	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+	implementation("org.springframework.boot:spring-boot-starter-security")
+	implementation("org.springframework.boot:spring-boot-starter-web")
+	implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
 	implementation("org.jetbrains.kotlin:kotlin-reflect")
-	implementation("org.springframework.boot:spring-boot-starter-validation:3.2.2")
+	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("com.querydsl:querydsl-jpa:5.0.0:jakarta")
 
 	// qr 생성용
-	implementation("com.google.zxing:core:3.5.2")
-	implementation("com.google.zxing:javase:3.5.2")
+	implementation("com.google.zxing:core:3.5.3")
+	implementation("com.google.zxing:javase:3.5.3")
 	implementation("mysql:mysql-connector-java:8.0.33")
 
 	kapt("com.querydsl:querydsl-apt:5.0.0:jakarta")
 
-	testImplementation("org.springframework.boot:spring-boot-starter-test:3.2.2")
+	testImplementation("org.springframework.boot:spring-boot-starter-test")
 }
 
 tasks.withType<KotlinCompile> {
@@ -57,4 +58,8 @@ idea {
 		sourceDirs.add(kaptMain)
 		generatedSourceDirs.add(kaptMain)
 	}
+}
+
+kapt {
+	correctErrorTypes = true
 }
